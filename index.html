@@ -170,7 +170,7 @@ details summary{cursor:pointer;color:var(--muted);font-weight:600;margin-top:14p
 .modal h3{margin:0 0 6px;font-size:20px}
 .modal .x{position:absolute;top:14px;right:14px}
 .pse-grid{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;margin:16px 0}
-.pse-grid button{all:unset;cursor:pointer;text-align:center;border-radius:10px;padding:12px 0 8px;font:600 22px/1 Oswald;color:#111;border:2px solid transparent;opacity:.82}
+.pse-grid button{all:unset;cursor:pointer;text-align:center;border-radius:10px;padding:14px 0;font:600 22px/1 Oswald;color:#111;border:2px solid transparent;opacity:.82}
 .pse-grid button small{display:block;font:600 8.5px/1.1 Inter;margin-top:6px;padding:0 2px;min-height:19px}
 .pse-grid button:hover{opacity:1}
 .pse-grid button.on{opacity:1;border-color:#fff;transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.5)}
@@ -275,6 +275,10 @@ details summary{cursor:pointer;color:var(--muted);font-weight:600;margin-top:14p
             <label class="f"><span class="lt">E-mail <small>lista de frequentadores</small></span><input class="in" id="f-email" type="email" placeholder="nome@email.com">
             </label>
             <label class="f only-aluno"><span class="lt">E-mail do responsável <small>aviso aos pais</small></span><input class="in" id="f-resp" type="email" placeholder="pai.mae@email.com">
+            </label>
+            <label class="f only-aluno"><span class="lt">Modalidade esportiva</span><select class="in" id="f-mod"><option value="">Nenhuma</option><option>Handebol</option><option>Futsal</option><option>Basquete</option><option>Vôlei</option><option>Tênis de mesa</option></select>
+            </label>
+            <label class="f"><span class="lt">Objetivo</span><input class="in" id="f-obj" list="dl-objetivos" placeholder="Ex: Hipertrofia, Condicionamento">
             </label>
             <label class="f"><span class="lt">Observação</span><input class="in" id="f-obs" placeholder="Opcional">
             </label>
@@ -472,6 +476,7 @@ details summary{cursor:pointer;color:var(--muted);font-weight:600;margin-top:14p
 
 <datalist id="dl-turmas"></datalist>
 <datalist id="dl-classes"></datalist>
+<datalist id="dl-objetivos"><option>Hipertrofia</option><option>Emagrecimento</option><option>Condicionamento físico</option><option>Ganho de força</option><option>Saúde e qualidade de vida</option><option>Desempenho no esporte</option><option>Prevenção de lesões</option><option>Reabilitação</option></datalist>
 <div class="modal-bg" id="modal-bg"><div class="modal" id="modal"></div></div>
 <div class="toasts" id="toasts"></div>
 
@@ -481,9 +486,7 @@ details summary{cursor:pointer;color:var(--muted);font-weight:600;margin-top:14p
 /* ====================== Constantes ====================== */
 const TIPOS = ['Aluno', 'Funcionário', 'Professor', 'Visitante'];
 const DEFAULT_SETORES = ['Fundamental I', 'Fundamental II', 'Ensino Médio', 'Administrativo', 'Pedagógico', 'Serviços', 'Outro'];
-const PSE_LBL = ['Repouso', 'Muito leve', 'Leve', 'Moderada', 'Pouco intensa', 'Intensa', 'Muito intensa', 'Muito intensa', 'Muito, muito intensa', 'Muito, muito intensa', 'Esforço máximo'];
-const PSE_DESC = ['Nenhum esforço', '', 'Dá para conversar tranquilamente', '', '', '', 'Forte · só consegue falar frases curtas', 'Forte · só consegue falar frases curtas', 'Quase no limite', 'Quase no limite', 'Exaustão total'];
-const PSE_CURTO = ['Repouso', 'Muito leve', 'Leve', 'Moderada', 'Pouco intensa', 'Intensa', 'Muito intensa', 'Muito intensa', 'Quase no limite', 'Quase no limite', 'Máximo'];
+const MODALIDADES = ['Handebol', 'Futsal', 'Basquete', 'Vôlei', 'Tênis de mesa'];
 const PSE_COR = ['#7fd6a4', '#7fd6a4', '#a6e07a', '#d8e36a', '#f2d35b', '#f6b74a', '#f59a3e', '#f2723a', '#ea4f3a', '#d83434', '#b81f2a'];
 const DIAS_SEMANA = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 const DEF = {
@@ -900,6 +903,8 @@ function fillFrom(id) {
   if (p.setor && [...$('#f-setor').options].some(o => o.value === p.setor)) $('#f-setor').value = p.setor;
   $('#f-email').value = p.email || '';
   $('#f-resp').value = p.emailResp || '';
+  $('#f-mod').value = p.tipo === 'Aluno' && MODALIDADES.includes(p.modalidade) ? p.modalidade : '';
+  $('#f-obj').value = p.objetivo || '';
   if (p.ultimoProf && [...$('#f-prof').options].some(o => o.value === p.ultimoProf)) $('#f-prof').value = p.ultimoProf;
   onTipo(); markNeeds(); updateFound();
   const next = [...$$('#f-checkin .in')].find(el => el.offsetParent && el.classList.contains('need'));
@@ -933,7 +938,8 @@ $('#f-checkin').addEventListener('submit', async e => {
     classe: aluno ? $('#f-turma').value.trim().toUpperCase().replace(/\s+/g, ' ') : $('#f-classe').value.trim(),
     ra: aluno ? $('#f-ra').value.trim().toUpperCase() : '', numero: aluno ? String(parseInt($('#f-num').value, 10) || '') : '',
     setor: $('#f-setor').value, prof: $('#f-prof').value, email: $('#f-email').value.trim().toLowerCase(),
-    resp: aluno ? $('#f-resp').value.trim().toLowerCase() : '', obs: $('#f-obs').value.trim()
+    resp: aluno ? $('#f-resp').value.trim().toLowerCase() : '', obs: $('#f-obs').value.trim(),
+    modalidade: aluno ? $('#f-mod').value : '', objetivo: $('#f-obj').value.trim()
   };
   const miss = reqFields().filter(s => !$(s).value.trim());
   if (miss.length) { miss.forEach(s => $(s).classList.add('bad')); $(miss[0]).focus(); toast('Preencha os campos obrigatórios.', 'err'); return; }
@@ -963,6 +969,8 @@ $('#f-checkin').addEventListener('submit', async e => {
     email: v.email || (exist && exist.email) || '', emailResp: aluno ? (v.resp || (exist && exist.emailResp) || '') : (exist && exist.emailResp) || '',
     ultimoProf: v.prof
   });
+  if (aluno && v.modalidade) p.modalidade = v.modalidade;
+  if (v.objetivo) p.objetivo = v.objetivo;
   if (aluno) { p.ra = v.ra; p.numero = v.numero; }
   if (exist && exist.tipo !== 'Aluno' && aluno && !exist.avisoPais) p.avisoPais = 'pendente';
   const prof = S.profs[v.prof];
@@ -979,7 +987,7 @@ $('#f-checkin').addEventListener('submit', async e => {
 
 function pseBtn(it) {
   if (it.pse == null) return `<button class="pse" data-pse="${it.date}|${it.id}">+ PSE</button>`;
-  return `<button class="pse set" style="background:${PSE_COR[it.pse]}" data-pse="${it.date}|${it.id}" title="${esc(PSE_LBL[it.pse] + (PSE_DESC[it.pse] ? ' — ' + PSE_DESC[it.pse] : ''))}">PSE ${it.pse}${it.dur ? ' · ' + it.dur + ' min' : ''}</button>`;
+  return `<button class="pse set" style="background:${PSE_COR[it.pse]}" data-pse="${it.date}|${it.id}">PSE ${it.pse}${it.dur ? ' · ' + it.dur + ' min' : ''}</button>`;
 }
 function renderCheckin() {
   const d = today();
@@ -1009,13 +1017,13 @@ function openPse(date, id) {
   const it = ((S.dias[date] || {}).items || []).find(x => x.id === id); if (!it) return;
   let val = it.pse;
   const m = openModal(`<h3>PSE · ${esc(it.nome)}</h3><p class="hint">Percepção subjetiva de esforço da sessão. Pergunte: “Como foi a intensidade do seu treino?”</p>
-    <div class="pse-grid" style="margin-bottom:10px">${PSE_COR.map((c, i) => `<button data-v="${i}" style="background:${c}" class="${val === i ? 'on' : ''}">${i}<small>${esc(PSE_CURTO[i])}</small></button>`).join('')}</div>
+    <div class="pse-grid" style="margin-bottom:10px">${PSE_COR.map((c, i) => `<button data-v="${i}" style="background:${c}" class="${val === i ? 'on' : ''}">${i}</button>`).join('')}</div>
     <div class="pse-desc" id="pse-desc"></div>
-    <details style="margin:-6px 0 14px"><summary>Ver escala completa</summary><div class="pse-scale" style="margin-top:10px">${[[0,'Repouso (nenhum esforço)'],[1,'Muito leve'],[2,'Leve (dá para conversar tranquilamente)'],[3,'Moderada'],[4,'Pouco intensa'],[5,'Intensa'],['6 a 7','Muito intensa / Forte (só consegue falar frases curtas)'],['8 a 9','Muito, muito intensa / Quase no limite'],[10,'Esforço máximo (exaustão total)']].map(r => `<b>${r[0]}</b><span>${r[1]}</span>`).join('')}</div></details>
+    
     <div class="grid g2"><label class="f"><span class="lt">Duração do treino (min) <small>opcional · para a carga (PSE × min)</small></span><input class="in" id="pse-dur" type="number" min="0" max="600" value="${it.dur || ''}" placeholder="Ex: 60"></label>
     <div class="f" style="justify-content:flex-end"><div class="faint" id="pse-carga"></div></div></div>
     <div class="row" style="justify-content:flex-end;margin-top:18px">${it.pse != null ? '<button class="btn ghost danger" id="pse-clear">Limpar PSE</button><span class="spacer"></span>' : ''}<button class="btn" data-close>Cancelar</button><button class="btn red" id="pse-save">Salvar PSE</button></div>`);
-  const carga = () => { const dur = +m.querySelector('#pse-dur').value; m.querySelector('#pse-carga').textContent = val != null && dur ? `Carga da sessão: ${val * dur} UA` : ''; m.querySelector('#pse-desc').innerHTML = val == null ? '<span class="faint">Toque em um número de 0 a 10.</span>' : `<b>${val} · ${esc(PSE_LBL[val])}</b>${PSE_DESC[val] ? ` <span class="muted">— ${esc(PSE_DESC[val])}</span>` : ''}`; };
+  const carga = () => { const dur = +m.querySelector('#pse-dur').value; m.querySelector('#pse-carga').textContent = val != null && dur ? `Carga da sessão: ${val * dur} UA` : ''; m.querySelector('#pse-desc').innerHTML = val == null ? '<span class="faint">Toque em um número de 0 a 10.</span>' : `<b>PSE ${val}</b>`; };
   m.querySelectorAll('.pse-grid button').forEach(bt => bt.onclick = () => { val = +bt.dataset.v; m.querySelectorAll('.pse-grid button').forEach(x => x.classList.toggle('on', x === bt)); carga(); });
   m.querySelector('#pse-dur').oninput = carga; carga();
   const save = async (pse, dur) => { closeModal(); if (await updateDay(date, day => { const x = day.items.find(y => y.id === id); if (x) { x.pse = pse; x.dur = dur; } }, { acao: 'PSE', resumo: `${it.nome} · ${fmtD(date)}: ${pse == null ? 'removido' : 'PSE ' + pse + (dur ? ' · ' + dur + ' min' : '')}` })) toast(pse == null ? 'PSE removido.' : `PSE ${pse} salvo para <b>${esc(it.nome)}</b>.`); };
@@ -1146,11 +1154,11 @@ function renderFreq() {
     (!sit || (sit === 'ativo' && !p.inativo && p.visitas) || (sit === 'inativo' && p.inativo) || (sit === 'novo' && p.primeiraVisita >= novoCut)));
   list.sort((a, b) => (b.ultima || '').localeCompare(a.ultima || '') || a.nome.localeCompare(b.nome, 'pt'));
   if (!list.length) { $('#fr-table').innerHTML = `<div class="empty">${Object.keys(S.pessoas).length ? 'Ninguém encontrado com esses filtros.' : 'Os frequentadores aparecem aqui depois do primeiro check-in.'}</div>`; return; }
-  $('#fr-table').innerHTML = `<table><thead><tr><th>Nome</th><th>Tipo</th><th>RA</th><th>Turma / Cargo</th><th>Setor</th><th>E-mail</th><th class="num">Visitas</th><th>Última visita</th><th class="num">PSE médio</th><th>Situação</th></tr></thead><tbody>${list.map(p => `<tr class="click" data-pessoa="${esc(p.id)}"><td><b>${esc(p.nome)}</b></td><td>${esc(p.tipo)}</td><td class="muted">${esc(p.ra || '')}</td><td>${esc(classeTxt(p))}</td><td>${esc(p.setor)}</td><td class="muted" style="font-size:13px">${esc(p.email || '')}${p.emailResp ? `<div class="faint">resp: ${esc(p.emailResp)}</div>` : ''}</td><td class="num">${p.visitas}</td><td>${p.ultima ? fmtD(p.ultima) + `<div class="faint" style="font-size:12px">${p.semVir === 0 ? 'hoje' : 'há ' + p.semVir + ' dia' + (p.semVir > 1 ? 's' : '')}</div>` : '—'}</td><td class="num">${p.pseMed == null ? '—' : fmt1(p.pseMed)}</td><td>${p.primeiraVisita >= novoCut ? '<span class="tag new">NOVO</span>' : p.inativo ? '<span class="tag red">SUMIDO</span>' : p.visitas ? '<span class="tag ok">ATIVO</span>' : ''}</td></tr>`).join('')}</tbody></table>`;
+  $('#fr-table').innerHTML = `<table><thead><tr><th>Nome</th><th>Tipo</th><th>RA</th><th>Turma / Cargo</th><th>Setor</th><th>Modalidade · Objetivo</th><th>E-mail</th><th class="num">Visitas</th><th>Última visita</th><th class="num">PSE médio</th><th>Situação</th></tr></thead><tbody>${list.map(p => `<tr class="click" data-pessoa="${esc(p.id)}"><td><b>${esc(p.nome)}</b></td><td>${esc(p.tipo)}</td><td class="muted">${esc(p.ra || '')}</td><td>${esc(classeTxt(p))}</td><td>${esc(p.setor)}</td><td style="font-size:13px">${esc(p.modalidade || '—')}${p.objetivo ? `<div class="faint">${esc(p.objetivo)}</div>` : ''}</td><td class="muted" style="font-size:13px">${esc(p.email || '')}${p.emailResp ? `<div class="faint">resp: ${esc(p.emailResp)}</div>` : ''}</td><td class="num">${p.visitas}</td><td>${p.ultima ? fmtD(p.ultima) + `<div class="faint" style="font-size:12px">${p.semVir === 0 ? 'hoje' : 'há ' + p.semVir + ' dia' + (p.semVir > 1 ? 's' : '')}</div>` : '—'}</td><td class="num">${p.pseMed == null ? '—' : fmt1(p.pseMed)}</td><td>${p.primeiraVisita >= novoCut ? '<span class="tag new">NOVO</span>' : p.inativo ? '<span class="tag red">SUMIDO</span>' : p.visitas ? '<span class="tag ok">ATIVO</span>' : ''}</td></tr>`).join('')}</tbody></table>`;
 }
 ['#fr-q', '#fr-tipo', '#fr-setor', '#fr-sit'].forEach(s => $(s).addEventListener('input', renderFreq));
 $('#fr-csv').addEventListener('click', () => {
-  saveFile('bandgym-frequentadores.csv', toCsv([['Nome', 'Tipo', 'RA', 'Turma/Cargo', 'Nº', 'Setor', 'E-mail', 'E-mail responsável', 'Visitas', 'Primeira visita', 'Última visita', 'PSE médio']].concat(pessoasLista().sort((a, b) => a.nome.localeCompare(b.nome, 'pt')).map(p => [p.nome, p.tipo, p.ra || '', p.classe, p.numero || '', p.setor, p.email, p.emailResp, p.visitas, fmtD(p.primeiraVisita), fmtD(p.ultima), p.pseMed == null ? '' : fmt1(p.pseMed)]))));
+  saveFile('bandgym-frequentadores.csv', toCsv([['Nome', 'Tipo', 'RA', 'Turma/Cargo', 'Nº', 'Setor', 'Modalidade', 'Objetivo', 'E-mail', 'E-mail responsável', 'Visitas', 'Primeira visita', 'Última visita', 'PSE médio']].concat(pessoasLista().sort((a, b) => a.nome.localeCompare(b.nome, 'pt')).map(p => [p.nome, p.tipo, p.ra || '', p.classe, p.numero || '', p.setor, p.modalidade || '', p.objetivo || '', p.email, p.emailResp, p.visitas, fmtD(p.primeiraVisita), fmtD(p.ultima), p.pseMed == null ? '' : fmt1(p.pseMed)]))));
 });
 
 document.addEventListener('click', e => { const r = e.target.closest('[data-pessoa]'); if (r && !e.target.closest('[data-pse]')) { e.preventDefault(); openPessoa(r.dataset.pessoa); } });
@@ -1169,6 +1177,8 @@ function openPessoa(id) {
       <label class="f"><span class="lt">Setor</span><select class="in" id="pp-setor">${c.setores.concat(c.setores.includes(p.setor) || !p.setor ? [] : [p.setor]).map(s => `<option ${s === p.setor ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></label>
       <label class="f"><span class="lt">E-mail</span><input class="in" id="pp-email" type="email" value="${esc(p.email || '')}"></label>
       <label class="f"><span class="lt">E-mail do responsável</span><input class="in" id="pp-resp" type="email" value="${esc(p.emailResp || '')}"></label>
+      <label class="f"><span class="lt">Modalidade esportiva</span><select class="in" id="pp-mod"><option value="">Nenhuma</option>${MODALIDADES.concat(p.modalidade && !MODALIDADES.includes(p.modalidade) ? [p.modalidade] : []).map(x => `<option ${x === p.modalidade ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
+      <label class="f"><span class="lt">Objetivo</span><input class="in" id="pp-obj" list="dl-objetivos" value="${esc(p.objetivo || '')}" placeholder="Ex: Hipertrofia"></label>
       <label class="f"><span class="lt">Aviso aos pais</span><select class="in" id="pp-aviso"><option value="">Não se aplica</option><option value="pendente" ${p.avisoPais === 'pendente' ? 'selected' : ''}>Pendente</option><option value="enviado" ${p.avisoPais === 'enviado' ? 'selected' : ''}>Enviado</option></select></label>
     </div>
     <h3 style="margin-top:22px;font-size:16px">Histórico de PSE</h3>
@@ -1178,7 +1188,7 @@ function openPessoa(id) {
     <div class="row" style="margin-top:20px">${canDelete() ? '<button class="btn ghost danger" id="pp-del">Excluir cadastro</button>' : ''}<span class="spacer"></span><button class="btn" data-close>Fechar</button><button class="btn red" id="pp-save">Salvar</button></div>`);
   chart('c-pessoa', 'line', ps.map(r => fmtD(r.date).slice(0, 5)), ps.map(r => r.pse), { label: 'PSE', max: 10 });
   m.querySelector('#pp-save').onclick = async () => {
-    const n = { tipo: m.querySelector('#pp-tipo').value, classe: m.querySelector('#pp-classe').value.trim(), ra: m.querySelector('#pp-ra').value.trim().toUpperCase(), numero: String(parseInt(m.querySelector('#pp-num').value, 10) || ''), setor: m.querySelector('#pp-setor').value, email: m.querySelector('#pp-email').value.trim().toLowerCase(), emailResp: m.querySelector('#pp-resp').value.trim().toLowerCase(), avisoPais: m.querySelector('#pp-aviso').value || null };
+    const n = { tipo: m.querySelector('#pp-tipo').value, classe: m.querySelector('#pp-classe').value.trim(), ra: m.querySelector('#pp-ra').value.trim().toUpperCase(), numero: String(parseInt(m.querySelector('#pp-num').value, 10) || ''), setor: m.querySelector('#pp-setor').value, email: m.querySelector('#pp-email').value.trim().toLowerCase(), emailResp: m.querySelector('#pp-resp').value.trim().toLowerCase(), avisoPais: m.querySelector('#pp-aviso').value || null, modalidade: m.querySelector('#pp-mod').value, objetivo: m.querySelector('#pp-obj').value.trim() };
     if (!okEmail(n.email) || !okEmail(n.emailResp)) { toast('Confira os e-mails.', 'err'); return; }
     if (await dbSet('pessoas/' + id, Object.assign(clone(p), n), { acao: 'Editou cadastro', resumo: p.nome, dados: { antes: semMeta(p) } })) { closeModal(); toast('Cadastro atualizado.'); }
   };
