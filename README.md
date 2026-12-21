@@ -126,3 +126,15 @@ Depois: **Deployments → ⋯ no último deploy → Redeploy** (as variáveis s�
 **4. Regras** — cole o `firestore.rules` atualizado em Firestore → Regras → **Publicar**.
 
 Alternativa ao Gmail: Resend (`RESEND_API_KEY` + `EMAIL_FROM`, exige domínio verificado para enviar a qualquer pessoa).
+
+---
+
+## Tabela de Jogos (`/jogos`)
+
+Página `jogos.html` (no ar em `bandgym.vercel.app/jogos`). Qualquer pessoa vê as tabelas **publicadas** (jogos por dia, grade das quadras e classificação, com filtros). Só a **conta de edição** altera.
+
+- **Primeiro acesso:** depois de publicar as regras (abaixo), abra `/jogos` → **Área do professor** → **Primeiro acesso: criar a conta de edição**. A primeira conta que entrar vira o login de edição; os professores usam esse mesmo e-mail e senha. Um administrador do BandGym também consegue editar.
+- **Regras:** o arquivo `firestore.rules` ganhou as coleções `jogos_acesso`, `jogos_eventos` e `jogos_privado`. Cole o arquivo inteiro de novo no console do Firebase (Firestore → Regras → Publicar).
+- **Passo a passo do editor:** campeonato → quadras → dias e horários → quadras por data → modalidades (duração máxima) → montar equipes (opcional, sorteio equilibrado por peso) → séries, times, pesos e formato (grupo único, ida e volta, grupos + mata-mata, mata-mata) → gerar tabela e lançar placares.
+- Os nomes dos jogadores dos sorteios ficam em `jogos_privado` e não aparecem na página pública.
+- Teste sem internet: `jogos.html?local=1` guarda tudo no navegador.

@@ -103,6 +103,34 @@ service cloud.firestore {
       allow delete: if admin();
     }
 
+    // ---------- Tabela de Jogos (/jogos) ----------
+    // Qualquer pessoa vê as tabelas publicadas; só a conta de edição (ou um admin do BandGym) altera.
+    function caminhoEditorJogos() { return /databases/$(database)/documents/jogos_acesso/editor; }
+    function editorJogos() {
+      return request.auth != null && request.auth.token.email is string && (
+        (exists(caminhoEditorJogos()) && get(caminhoEditorJogos()).data.email == request.auth.token.email.lower())
+        || admin());
+    }
+    match /jogos_acesso/editor {
+      allow read: if request.auth != null;
+      // Primeiro acesso: a primeira conta que entrar vira a conta de edição
+      allow create: if request.auth != null && request.auth.token.email is string
+                    && request.resource.data.email == request.auth.token.email.lower()
+                    && request.resource.data.keys().hasOnly(['email', 'em']);
+      // A conta de edição (ou um admin) pode passar a edição para outro e-mail
+      allow update: if editorJogos() && request.resource.data.keys().hasOnly(['email', 'em']);
+      allow delete: if false;
+    }
+    match /jogos_eventos/{id} {
+      allow read: if resource.data.publicado == true || editorJogos();
+      allow create, update: if editorJogos() && request.resource.data.publicado is bool;
+      allow delete: if editorJogos();
+    }
+    // Jogadores dos sorteios de equipes (nomes de alunos): só a conta de edição
+    match /jogos_privado/{id} {
+      allow read, write: if editorJogos();
+    }
+
     // Todo o resto: bloqueado
     match /{document=**} { allow read, write: if false; }
   }

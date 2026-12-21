@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabela de Jogos BAND</title>
+<meta name="description" content="Tabela de jogos: dias, horários, quadras, modalidades e séries.">
+<link rel="icon" href="img/logo-tabela-128.png">
+<link rel="apple-touch-icon" href="img/logo-tabela-128.png">
+<meta property="og:image" content="img/logo-tabela.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f5f7; --card:#fff; --line:#e4e4ea; --line2:#d2d2da;
+  --red:#e3262d; --red2:#b3161c; --redsoft:#fdecec;
+  --text:#18181c; --muted:#5f5f6b; --faint:#8d8d98;
+  --ok:#1d9a5b; --oksoft:#e6f6ee; --warn:#b77900; --warnsoft:#fff5dc;
+  --radius:14px; --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--red)}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:Oswald,Inter,sans-serif;font-weight:600;letter-spacing:.2px;margin:0}
+
+/* ---------- Topo ---------- */
+.top{background:#111114;border-bottom:3px solid var(--red);position:sticky;top:0;z-index:20;color:#fff}
+.top .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:6px 18px}
+.top a.lg{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.top img{height:62px;display:block;margin:-2px 0}
+.top .tt b{display:block;font:700 22px/1 Oswald,Inter,sans-serif;letter-spacing:.4px;text-transform:uppercase}
+.top .tt b i{font-style:normal;color:var(--red)}
+.top .tt small{display:block;color:#9a9aa6;font-size:11px;margin-top:4px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}
+.top #who{color:#9a9aa6}
+.top .btn{background:#1f1f25;border-color:#3a3a44;color:#fff}
+.top .btn:hover{background:#2a2a32;border-color:#55555f}
+.hero{display:flex;align-items:center;gap:28px;background:radial-gradient(circle at 20% 40%,#3a0d10 0%,#141418 55%,#0c0c0f 100%);border-radius:22px;padding:26px 32px;margin-bottom:22px;color:#fff;overflow:hidden}
+.hero img{width:220px;max-width:40%;height:auto;filter:drop-shadow(0 10px 30px rgba(227,38,45,.35))}
+.hero h1{font-size:40px;line-height:1.05;text-transform:uppercase}
+.hero h1 i{font-style:normal;color:var(--red)}
+.hero p{color:#c9c9d2;max-width:520px;margin:10px 0 0}
+.foot{max-width:1180px;margin:0 auto;padding:10px 18px 40px;display:flex;align-items:center;gap:12px;color:var(--faint);font-size:12.5px}
+.foot img{height:34px;opacity:.85}
+.top .sp{flex:1}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 60px}
+
+/* ---------- Botões e campos ---------- */
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 14px;border-radius:10px;font-weight:700;font-size:14px;background:#fff;border:1.5px solid var(--line2);color:var(--text);white-space:nowrap;transition:.12s}
+.btn:hover{border-color:#b9b9c4;background:#fafafb}
+.btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover{background:var(--red2);border-color:var(--red2)}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.ghost:hover{background:#efeff3}
+.btn.sm{padding:6px 10px;font-size:13px;border-radius:8px}
+.btn.danger{color:var(--red)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.btn svg{width:17px;height:17px;flex:none}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=date],input[type=time],input[type=search],select,textarea{background:#fff;border:1.5px solid var(--line2);border-radius:10px;padding:8px 11px;outline:none;min-width:0}
+input:focus,select:focus,textarea:focus{border-color:var(--red)}
+textarea{resize:vertical;min-height:70px}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:var(--muted)}
+label.f input,label.f select,label.f textarea{font-weight:500;color:var(--text);font-size:15px}
+.chk{display:inline-flex;align-items:center;gap:7px;font-size:14px;cursor:pointer;user-select:none}
+.chk input{width:17px;height:17px;accent-color:var(--red);margin:0}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.row>*{flex:1 1 160px}
+.row>.btn,.row>.nogrow{flex:0 0 auto}
+.muted{color:var(--muted)}.faint{color:var(--faint)}
+.small{font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;background:#efeff3;color:var(--muted);white-space:nowrap}
+.pill.ok{background:var(--oksoft);color:var(--ok)}
+.pill.warn{background:var(--warnsoft);color:var(--warn)}
+.pill.red{background:var(--redsoft);color:var(--red2)}
+.empty{text-align:center;padding:40px 20px;color:var(--muted)}
+.empty b{display:block;font:600 20px Oswald,Inter;color:var(--text);margin-bottom:6px}
+
+/* ---------- Público ---------- */
+.evhead{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.evhead h1{font-size:30px;line-height:1.1}
+.evhead .sub{color:var(--muted);font-size:14px;margin-top:4px}
+.evhead .sp{flex:1}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.filters label.f{font-size:12px}
+.filters select,.filters input{width:100%;padding:8px 10px;font-size:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.tab{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px;color:var(--muted);background:#fff;border:1.5px solid var(--line)}
+.tab.on{background:var(--text);color:#fff;border-color:var(--text)}
+.tab:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.daychips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:thin}
+.daychip{all:unset;cursor:pointer;flex:none;text-align:center;padding:7px 12px;border-radius:12px;background:#fff;border:1.5px solid var(--line);min-width:64px}
+.daychip b{display:block;font:600 18px/1.1 Oswald,Inter}
+.daychip small{display:block;font-size:11px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.5px}
+.daychip.on{background:var(--red);border-color:var(--red);color:#fff}.daychip.on small{color:#ffd5d6}
+.daychip.today:not(.on){border-color:var(--red)}
+.dayblock{margin-bottom:22px}
+.dayblock h2{font-size:20px;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.dayblock h2 .pill{font-family:Inter}
+.games{display:flex;flex-direction:column;gap:8px}
+.game{display:grid;grid-template-columns:92px 1fr auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-left:5px solid var(--mc,#999);border-radius:12px;padding:11px 14px}
+.game .hr b{display:block;font:600 19px/1 Oswald,Inter}
+.game .hr small{display:block;color:var(--faint);font-size:12px;margin-top:3px}
+.game .mt{min-width:0}
+.game .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.game .tag{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--mc,#666)}
+.game .tag.g{color:var(--muted)}
+.game .vs{font-weight:700;font-size:16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+.game .vs .x{color:var(--faint);font-weight:600;font-size:14px}
+.game .vs .sc{font:600 18px/1 Oswald,Inter;background:var(--text);color:#fff;border-radius:6px;padding:3px 7px}
+.game .vs .win{color:var(--ok)}
+.game .court{text-align:right}
+.game .court b{display:block;font-weight:800;font-size:14px}
+.game .court small{color:var(--faint);font-size:12px}
+.gridday{display:grid;grid-auto-columns:minmax(220px,1fr);grid-auto-flow:column;gap:10px;overflow-x:auto;padding-bottom:6px}
+.gridcol h3{font-size:16px;background:var(--text);color:#fff;padding:8px 12px;border-radius:10px 10px 0 0;margin:0}
+.gridcol .cells{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;padding:8px;display:flex;flex-direction:column;gap:6px;min-height:60px}
+.cell{border-left:4px solid var(--mc,#999);background:#fafafb;border-radius:8px;padding:7px 9px;font-size:13.5px}
+.cell b{font:600 15px Oswald,Inter;margin-right:6px}
+.cell .t{font-size:11px;font-weight:800;text-transform:uppercase;color:var(--mc,#666);letter-spacing:.3px}
+.cell .v{font-weight:700}
+table.std{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+table.std th,table.std td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center}
+table.std th{font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);background:#fafafb}
+table.std td:nth-child(2),table.std th:nth-child(2){text-align:left}
+table.std tr:first-child td{font-weight:800}
+.stdbox{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:16px}
+.stdbox h3{font-size:17px;padding:10px 14px;background:#fff;border-bottom:3px solid var(--mc,#999)}
+.gtit{font:600 15px Oswald,Inter;padding:9px 14px 6px;background:#fafafb;border-top:1px solid var(--line)}
+.bracket{display:flex;gap:18px;overflow-x:auto;padding:14px;background:#fff}
+.bk-col{display:flex;flex-direction:column;justify-content:space-around;gap:12px;min-width:200px}
+.bk{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.bk-h{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;color:var(--muted);background:#fafafb;padding:5px 9px;border-bottom:1px solid var(--line)}
+.bk-t{display:flex;justify-content:space-between;gap:8px;padding:6px 9px;font-weight:600;font-size:14px}
+.bk-t+.bk-t{border-top:1px solid var(--line)}
+.bk-t i{color:var(--faint);font-weight:500}
+.bk-t.win{color:var(--ok);font-weight:800}
+.evlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.evcard{all:unset;cursor:pointer;display:block;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);border-top:4px solid var(--red)}
+.evcard:hover{border-color:var(--line2)}
+.evcard b{font:600 20px Oswald,Inter;display:block;margin-bottom:4px}
+
+/* ---------- Editor ---------- */
+.edgrid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:start}
+.edgrid>*{min-width:0}
+.steps{position:sticky;top:84px;display:flex;flex-direction:column;gap:4px}
+.step{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-weight:700;font-size:14px;color:var(--muted)}
+.step .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#e6e6ec;font-size:12px;color:var(--muted);flex:none}
+.step.done .n{background:var(--ok);color:#fff}
+.step.on{background:#fff;color:var(--text);box-shadow:var(--shadow)}
+.step.on .n{background:var(--red);color:#fff}
+.step:focus-visible{outline:2px solid var(--red)}
+.panel h2{font-size:24px;margin-bottom:4px}
+.panel>.lead{color:var(--muted);margin:0 0 16px}
+.list{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.li{display:flex;align-items:center;gap:10px;background:#fafafb;border:1px solid var(--line);border-radius:10px;padding:8px 10px;flex-wrap:wrap}
+.li .grow{flex:1;min-width:140px}
+.li input[type=text]{flex:1;min-width:120px}
+.matrix{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.matrix table{border-collapse:collapse;width:100%;background:#fff;font-size:14px}
+.matrix th,.matrix td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.matrix th{background:#fafafb;font-size:12.5px;color:var(--muted)}
+.matrix td:first-child,.matrix th:first-child{text-align:left;position:sticky;left:0;background:inherit}
+.matrix input[type=time]{width:105px;padding:6px 8px}
+.matrix input[type=checkbox]{width:18px;height:18px;accent-color:var(--red)}
+.catcard{border:1px solid var(--line);border-left:5px solid var(--mc,#999);border-radius:12px;padding:12px 14px;background:#fff;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.catcard .grow{flex:1;min-width:200px}
+.catcard b{font-size:15.5px}
+.teams{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.teams span{background:#f0f0f4;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:600}
+.subcard{background:#fafafb;border:1px dashed var(--line2);border-radius:12px;padding:14px;margin-top:14px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:120px}
+.stat b{display:block;font:600 24px/1 Oswald,Inter}
+.stat small{color:var(--muted);font-size:12px;font-weight:700}
+.alert{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14px}
+.alert.warn{background:var(--warnsoft);color:#6d4a00;border:1px solid #f1d58f}
+.alert.ok{background:var(--oksoft);color:#0f5e37;border:1px solid #b5e5cb}
+.alert.err{background:var(--redsoft);color:#8a1015;border:1px solid #f4b9bb}
+.alert ul{margin:6px 0 0;padding-left:20px}
+.jt{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.jt table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:900px}
+.jt th{background:#fafafb;font-size:12px;color:var(--muted);text-align:left;padding:8px;border-bottom:1px solid var(--line);position:sticky;top:0}
+.jt td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.jt tr.bad td{background:#fff6f6}
+.jt tr.bad td:first-child{box-shadow:inset 4px 0 var(--red)}
+.jt input,.jt select{padding:5px 7px;font-size:13.5px;border-radius:7px;border-width:1px}
+.jt input[type=time]{width:100px}
+.jt input.sc{width:46px;text-align:center}
+.jt input.tm{width:110px}
+.jt .prob{color:var(--red2);font-size:12px;font-weight:600;max-width:220px}
+.savebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.savebar .sp{flex:1}
+.switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;font-size:14px}
+.switch input{appearance:none;width:42px;height:24px;border-radius:999px;background:#d2d2da;position:relative;cursor:pointer;margin:0;transition:.15s}
+.switch input:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.switch input:checked{background:var(--ok)}
+.switch input:checked:after{left:21px}
+.nav2{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+
+/* ---------- Modal / login ---------- */
+.modal{position:fixed;inset:0;background:rgba(20,20,24,.55);display:grid;place-items:center;padding:18px;z-index:50}
+.modal .box{background:#fff;border-radius:18px;padding:26px;width:min(420px,100%);box-shadow:0 30px 80px rgba(0,0,0,.3);max-height:92vh;overflow:auto}
+.modal h2{font-size:24px;margin-bottom:6px}
+.modal form{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.modal .err{color:var(--red2);font-size:13.5px;min-height:18px}
+.modal .okm{color:var(--ok);font-size:13.5px}
+.modal .links{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;flex-wrap:wrap}
+.modal .links a{cursor:pointer;font-weight:600;text-decoration:none}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--text);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;z-index:60;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+
+@media (max-width:820px){
+  .edgrid{grid-template-columns:1fr}
+  .steps{position:static;flex-direction:row;overflow-x:auto;padding-bottom:4px}
+  .step{flex:none;padding:8px 10px}
+  .step .lbl{display:none}
+  .step.on .lbl{display:inline}
+  .top .tt small{display:none}
+  .top img{height:42px}
+  .hero{flex-direction:column;text-align:center;padding:22px}
+  .hero img{max-width:60%}
+  .hero h1{font-size:30px}
+}
+@media (max-width:560px){
+  .game{grid-template-columns:64px 1fr;gap:10px}
+  .game .court{grid-column:2;text-align:left;display:flex;gap:6px;align-items:baseline}
+  .top .tt{display:none}
+  .evhead h1{font-size:25px}
+}
+@media print{
+  body{background:#fff;font-size:12px}
+  .top{position:static;border-bottom-width:2px}
+  .noprint,.filters,.tabs,.daychips,.top .sp,.top .btn{display:none!important}
+  .wrap{padding:8px 0}
+  .game{break-inside:avoid;padding:6px 10px;box-shadow:none}
+  .dayblock{break-inside:auto}
+  .gridday{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <a href="./jogos" id="homeLink" class="lg" aria-label="Início"><img src="img/logo-tabela-128.png" alt="Tabela de Jogos BAND"><span class="tt"><b>Tabela de Jogos <i>Band</i></b><small>Educação Física · Colégio Bandeirantes</small></span></a>
+    <div class="sp"></div>
+    <span id="who" class="small muted noprint"></span>
+    <button class="btn sm noprint" id="btnArea">Área do professor</button>
+  </div>
+</header>
+<main class="wrap" id="app"><div class="empty">Carregando…</div></main>
+<footer class="foot noprint"><img src="img/logo-colegio.png" alt="Colégio Bandeirantes"><span>Tabela de Jogos BAND · Educação Física</span></footer>
+<div id="modalRoot"></div>
+
+<script type="module">
+/* =====================================================================
+   Tabela de Jogos · Colégio Bandeirantes
+   - Qualquer pessoa vê as tabelas publicadas (por dia, grade e classificação)
+   - Um único login edita: quadras, dias/horários, modalidades, séries/times
+     e gera a tabela automaticamente (dia, horário e quadra de cada jogo)
+   - Dados no Firestore (projeto do BandGym), coleções jogos_eventos e jogos_acesso
+   - ?local=1 usa o navegador (localStorage), para testes sem internet
+   ===================================================================== */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Math.random().toString(36).slice(2, 10);
+const clone = o => JSON.parse(JSON.stringify(o));
+const toMin = t => { if (!t || !/^\d{1,2}:\d{2}/.test(t)) return null; const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const fromMin = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+const norm = s => String(s ?? '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ');
+const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const parseISO = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const fmtDia = (s, o = {}) => parseISO(s).toLocaleDateString('pt-BR', { weekday: o.short ? 'short' : 'long', day: '2-digit', month: o.short ? '2-digit' : 'long' });
+const fmtDM = s => parseISO(s).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+const fmtSem = s => parseISO(s).toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '');
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const CORES = ['#e3262d', '#1f6fd1', '#1d9a5b', '#d17a00', '#7b3fd0', '#0f8f9a', '#c2337a', '#5a6b00', '#8a4b2a', '#3a3a8f'];
+const SERIES = ['1º ano', '2º ano', '3º ano', '4º ano', '5º ano', '6º ano', '7º ano', '8º ano', '9º ano', '1ª série EM', '2ª série EM', '3ª série EM'];
+const MODS_SUG = [['Futsal', 20], ['Handebol', 20], ['Basquete', 20], ['Vôlei', 25], ['Queimada', 15], ['Tênis de mesa', 15]];
+const NAIPES = ['', 'Masculino', 'Feminino', 'Misto'];
+
+function toast(msg) { document.querySelectorAll('.toast').forEach(x => x.remove()); const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
+
+/* ============================ Armazenamento ============================ */
+const LOCAL = new URLSearchParams(location.search).has('local');
+const store = LOCAL ? localStore() : await firebaseStore().catch(e => { console.error(e); return null; });
+
+function localStore() {
+  const K = 'tabelaJogos.eventos', KU = 'tabelaJogos.user';
+  const all = () => JSON.parse(localStorage.getItem(K) || '{}');
+  const put = o => localStorage.setItem(K, JSON.stringify(o));
+  let cb = () => {};
+  return {
+    mode: 'local',
+    listPublic: async () => Object.values(all()).filter(e => e.publicado),
+    listAll: async () => Object.values(all()),
+    get: async id => all()[id] || null,
+    save: async ev => { const o = all(); o[ev.id] = clone(ev); put(o); },
+    remove: async id => { const o = all(); delete o[id]; put(o); },
+    onAuth: f => { cb = f; const u = localStorage.getItem(KU); f(u ? { email: u } : null); },
+    login: async (email) => { localStorage.setItem(KU, email); cb({ email }); },
+    loginGoogle: async () => { localStorage.setItem(KU, 'google@local'); cb({ email: 'google@local' }); },
+    signup: async (email) => { localStorage.setItem(KU, email); cb({ email }); },
+    reset: async () => {},
+    logout: async () => { localStorage.removeItem(KU); cb(null); },
+    getPriv: async id => JSON.parse(localStorage.getItem('tabelaJogos.priv.' + id) || 'null'),
+    savePriv: async (id, d) => localStorage.setItem('tabelaJogos.priv.' + id, JSON.stringify(d)),
+    acesso: async () => ({ editor: true, email: localStorage.getItem(KU) })
+  };
+}
+
+async function firebaseStore() {
+  const { firebaseConfig } = await import('./firebase-config.js');
+  const B = 'https://www.gstatic.com/firebasejs/10.12.2';
+  const [{ initializeApp }, A, F] = await Promise.all([import(`${B}/firebase-app.js`), import(`${B}/firebase-auth.js`), import(`${B}/firebase-firestore.js`)]);
+  const app = initializeApp(firebaseConfig, 'tabela-jogos');
+  const auth = A.getAuth(app); auth.languageCode = 'pt';
+  let db; try { db = F.initializeFirestore(app, { ignoreUndefinedProperties: true }); } catch (e) { db = F.getFirestore(app); }
+  const col = F.collection(db, 'jogos_eventos');
+  const edRef = F.doc(db, 'jogos_acesso', 'editor');
+  const snapList = s => s.docs.map(d => ({ ...d.data(), id: d.id }));
+  return {
+    mode: 'firebase',
+    listPublic: async () => snapList(await F.getDocs(F.query(col, F.where('publicado', '==', true)))),
+    listAll: async () => snapList(await F.getDocs(col)),
+    get: async id => { const s = await F.getDoc(F.doc(col, id)); return s.exists() ? { ...s.data(), id: s.id } : null; },
+    save: async ev => F.setDoc(F.doc(col, ev.id), clone(ev)),
+    remove: async id => { await F.deleteDoc(F.doc(col, id)); await F.deleteDoc(F.doc(db, 'jogos_privado', id)).catch(() => {}); },
+    // Jogadores dos sorteios: só a conta de edição lê (não ficam na página pública)
+    getPriv: async id => { const s = await F.getDoc(F.doc(db, 'jogos_privado', id)); return s.exists() ? s.data() : null; },
+    savePriv: async (id, d) => F.setDoc(F.doc(db, 'jogos_privado', id), clone(d)),
+    onAuth: f => A.onAuthStateChanged(auth, u => f(u ? { email: (u.email || '').toLowerCase() } : null)),
+    login: (email, pass) => A.signInWithEmailAndPassword(auth, email, pass),
+    loginGoogle: async () => { const p = new A.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' }); return A.signInWithPopup(auth, p); },
+    signup: (email, pass) => A.createUserWithEmailAndPassword(auth, email, pass),
+    reset: email => A.sendPasswordResetEmail(auth, email),
+    logout: () => A.signOut(auth),
+    // Quem é a conta de edição. Se ainda não existe, a primeira conta que entrar vira a conta de edição.
+    acesso: async () => {
+      const me = (auth.currentUser?.email || '').toLowerCase();
+      if (!me) return { editor: false };
+      let s = await F.getDoc(edRef);
+      if (!s.exists()) {
+        try { await F.setDoc(edRef, { email: me, em: new Date().toISOString() }); return { editor: true, email: me, novo: true }; }
+        catch (e) { s = await F.getDoc(edRef).catch(() => null); }
+      }
+      const ed = s && s.exists() ? s.data().email : '';
+      if (ed === me) return { editor: true, email: me };
+      // Administrador do BandGym também pode editar (as regras conferem)
+      try { await F.getDocs(F.query(col, F.limit(1))); return { editor: true, email: me, viaAdmin: true }; }
+      catch (e) { return { editor: false, email: me, dono: ed }; }
+    }
+  };
+}
+
+const ERRS = {
+  'auth/invalid-credential': 'E-mail ou senha incorretos.', 'auth/wrong-password': 'E-mail ou senha incorretos.', 'auth/user-not-found': 'E-mail ou senha incorretos.',
+  'auth/invalid-email': 'E-mail inválido.', 'auth/too-many-requests': 'Muitas tentativas. Espere alguns minutos.', 'auth/email-already-in-use': 'Esse e-mail já tem conta. Use "Entrar".',
+  'auth/weak-password': 'A senha precisa de pelo menos 6 caracteres.', 'auth/popup-closed-by-user': 'Janela do Google fechada antes de terminar.',
+  'auth/network-request-failed': 'Sem conexão com a internet.', 'permission-denied': 'Sem permissão. Confira se as regras do Firestore foram publicadas.'
+};
+const msgErr = e => ERRS[e?.code] || e?.message || String(e);
+
+/* ============================ Estado ============================ */
+const S = {
+  user: null, editor: false, acessoInfo: null,
+  view: 'home',             // home | evento | editor
+  eventos: [], ev: null,    // evento aberto
+  tab: 'dia',               // dia | grade | classificacao
+  f: { dia: '', mod: '', serie: '', quadra: '', time: '' },
+  step: 0, dirty: false, saving: false, savedAt: null, gerado: null
+};
+
+/* ============================ Modelo ============================ */
+function novoEvento() {
+  return {
+    id: uid(), nome: 'Interclasse ' + new Date().getFullYear(), publicado: false, criadoEm: new Date().toISOString(), atualizadoEm: '',
+    config: { intervalo: 5, descanso: 10, maxPorDia: 1, pontos: { v: 3, e: 1, d: 0 } },
+    quadras: [], dias: [], modalidades: [], categorias: [], jogos: []
+  };
+}
+const modDe = (ev, id) => ev.modalidades.find(m => m.id === id);
+const catDe = (ev, id) => ev.categorias.find(c => c.id === id);
+const quadraDe = (ev, id) => ev.quadras.find(q => q.id === id);
+const corMod = (ev, id) => { const i = ev.modalidades.findIndex(m => m.id === id); return i < 0 ? '#888' : (ev.modalidades[i].cor || CORES[i % CORES.length]); };
+const catNome = (ev, c) => [c.serie, modDe(ev, c.modalidadeId)?.nome, c.naipe].filter(Boolean).join(' · ');
+const timesDe = c => [...new Set((c.times || []).map(t => t.trim()).filter(Boolean))];
+const teamKey = (c, t) => norm(c.serie) + '|' + norm(c.naipe) + '|' + norm(t);
+const temPlacar = j => j.placarA !== '' && j.placarA != null && j.placarB !== '' && j.placarB != null;
+const diasOrd = ev => [...ev.dias].sort((a, b) => a.data.localeCompare(b.data));
+const durJogo = (ev, j) => { const c = catDe(ev, j.catId); const m = c && modDe(ev, c.modalidadeId); return (m && +m.duracao) || 20; };
+const quadrasDoDia = (ev, d) => (d.quadras && d.quadras.length ? d.quadras : ev.quadras.map(q => q.id)).filter(id => quadraDe(ev, id));
+
+/* ---------- Pesos, sorteios e chaves ---------- */
+const LETRAS = 'ABCDEFGHIJKLMNOP';
+const FORMATOS = { turno: 'Grupo único · todos contra todos', returno: 'Grupo único · ida e volta', grupos: 'Grupos + mata-mata', mata: 'Mata-mata' };
+const pesoDe = (c, t) => { const v = (c.pesos || {})[norm(t)]; return v == null || v === '' || isNaN(+v) ? 3 : +v; };
+function embaralhar(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+// Mais forte primeiro; empates em ordem aleatória (sorteio)
+const porPeso = (c, ts) => embaralhar([...ts]).sort((x, y) => pesoDe(c, y) - pesoDe(c, x));
+const nGruposDe = c => Math.max(1, Math.min(+c.nGrupos || 2, Math.floor(timesDe(c).length / 2) || 1));
+// Grupos equilibrados: distribui em "serpentina" (cabeças de chave espalhados)
+function sortearGrupos(c) {
+  const ts = porPeso(c, timesDe(c)), G = nGruposDe(c), gs = Array.from({ length: G }, () => []);
+  ts.forEach((t, i) => { const r = Math.floor(i / G), k = i % G; gs[r % 2 ? G - 1 - k : k].push(t); });
+  return gs;
+}
+const gruposValidos = c => Array.isArray(c.grupos) && c.grupos.length === nGruposDe(c)
+  && c.grupos.flat().map(norm).sort().join('|') === timesDe(c).map(norm).sort().join('|');
+// Ordem das sementes numa chave de P vagas: 1 e 2 só se encontram na final
+function ordemSementes(P) { let a = [1]; while (a.length < P) { const L = a.length * 2; a = a.flatMap(s => [s, L + 1 - s]); } return a; }
+function nomeFase(vagas, i, total) {
+  const n = vagas === 2 ? 'Final' : vagas === 4 ? 'Semifinal' : vagas === 8 ? 'Quartas de final' : vagas === 16 ? 'Oitavas de final' : '1ª fase';
+  return total > 1 ? `${n} ${i}` : n;
+}
+
+/* ---------- Todos contra todos (método do círculo) ---------- */
+function rodadas(times, returno) {
+  const t = [...times]; if (t.length < 2) return [];
+  if (t.length % 2) t.push(null);
+  const n = t.length, rs = [];
+  let arr = [...t];
+  for (let r = 0; r < n - 1; r++) {
+    const jogos = [];
+    for (let i = 0; i < n / 2; i++) {
+      let a = arr[i], b = arr[n - 1 - i];
+      if (a == null || b == null) continue;
+      if (i === 0 && r % 2) [a, b] = [b, a];
+      jogos.push([a, b]);
+    }
+    rs.push(jogos);
+    arr = [arr[0], arr[n - 1], ...arr.slice(1, n - 1)];
+  }
+  return returno ? rs.concat(rs.map(js => js.map(([a, b]) => [b, a]))) : rs;
+}
+const nJogosGrupo = n => n < 2 ? 0 : n * (n - 1) / 2;
+function jogosPrevistos(c) {
+  const n = timesDe(c).length, f = c.formato || 'turno';
+  if (f === 'turno') return nJogosGrupo(n);
+  if (f === 'returno') return 2 * nJogosGrupo(n);
+  const terc = c.terceiro ? 1 : 0;
+  if (f === 'mata') return n < 2 ? 0 : n - 1 + (n >= 4 ? terc : 0);
+  const gs = gruposValidos(c) ? c.grupos : sortearGrupos(c);
+  const q = gs.reduce((s, g) => s + Math.min(g.length, +c.classif || 2), 0);
+  return gs.reduce((s, g) => s + nJogosGrupo(g.length), 0) + (q >= 2 ? q - 1 + (q >= 4 ? terc : 0) : 0);
+}
+
+// Cria os jogos (ainda sem dia/horário) de uma categoria, conforme o formato
+function montarJogos(ev, c) {
+  const out = [];
+  const mk = o => { const j = { id: uid(), catId: c.id, a: '', b: '', dia: '', inicio: '', quadraId: '', placarA: '', placarB: '', fase: '', manual: false, ...o }; out.push(j); return j; };
+  const rr = (lista, returno, extra) => {
+    const rs = rodadas(lista, returno);
+    // Equilíbrio: o confronto entre os 2 mais fortes fica para a última rodada
+    const top = [...lista].sort((x, y) => pesoDe(c, y) - pesoDe(c, x)).slice(0, 2);
+    if (top.length === 2 && Object.values(c.pesos || {}).some(v => +v !== 3)) {
+      const half = returno ? rs.length / 2 : rs.length;
+      const i = rs.findIndex((r, k) => k < half && r.some(p => p.includes(top[0]) && p.includes(top[1])));
+      if (i >= 0 && i < half - 1) {
+        const mv = (k, to) => rs.splice(to, 0, rs.splice(k, 1)[0]);
+        mv(i, half - 1); if (returno) mv(i + half, rs.length - 1);
+      }
+    }
+    rs.forEach((r, ri) => r.forEach(([a, b]) => mk({ a, b, rodada: ri + 1, ordem: ri, ...extra })));
+    return rs.length;
+  };
+  const f = c.formato || 'turno';
+  if (f === 'turno' || f === 'returno') { rr(timesDe(c), f === 'returno', {}); return out; }
+  let sementes, base = 0, depsGrupo = [];
+  if (f === 'grupos') {
+    if (!gruposValidos(c)) c.grupos = sortearGrupos(c);
+    base = Math.max(0, ...c.grupos.map((g, gi) => rr(g, false, { grupo: gi })));
+    depsGrupo = out.map(j => j.id);
+    const K = Math.max(1, +c.classif || 2); sementes = [];
+    for (let pos = 1; pos <= K; pos++) c.grupos.forEach((g, gi) => { if (g.length >= pos) sementes.push({ ref: { t: 'g', g: gi, pos } }); });
+  } else sementes = porPeso(c, timesDe(c)).map(nome => ({ nome }));
+  if (sementes.length < 2) return out;
+  let P = 1; while (P < sementes.length) P *= 2;
+  let vagas = ordemSementes(P).map(s => sementes[s - 1] || null), r = 0, semis = [];
+  while (vagas.length > 1) {
+    const prox = [], pares = []; for (let i = 0; i < vagas.length; i += 2) pares.push([vagas[i], vagas[i + 1]]);
+    const reais = pares.filter(([x, y]) => x && y).length; let k = 0;
+    for (const [x, y] of pares) {
+      if (!x || !y) { prox.push(x || y); continue; }   // folga: o mais forte passa direto
+      k++;
+      const dep = v => v.ref ? (v.ref.t === 'g' ? depsGrupo : [v.ref.jogo]) : [];
+      const j = mk({ a: x.nome || '', b: y.nome || '', refA: x.ref || null, refB: y.ref || null, fase: nomeFase(vagas.length, k, reais), mm: r + 1, ordem: base + r, deps: [...new Set([...dep(x), ...dep(y)])] });
+      if (vagas.length === 4) semis.push(j);
+      prox.push({ ref: { t: 'v', jogo: j.id } });
+    }
+    vagas = prox; r++;
+  }
+  if (c.terceiro && semis.length === 2) {
+    const fin = out[out.length - 1];
+    const t = mk({ refA: { t: 'p', jogo: semis[0].id }, refB: { t: 'p', jogo: semis[1].id }, fase: '3º lugar', mm: r, ordem: base + r - 1.5, deps: semis.map(s => s.id) });
+    out.splice(out.indexOf(t), 1); out.splice(out.indexOf(fin), 0, t);
+    fin.deps = [...(fin.deps || []), t.id];   // a final fecha o dia
+  }
+  return out;
+}
+
+/* ---------- Times de cada jogo (inclusive "Vencedor da semifinal 1") ---------- */
+function vencedor(j) { if (!temPlacar(j)) return null; const x = +j.placarA, y = +j.placarB; return x > y ? 'a' : y > x ? 'b' : (j.venc || null); }
+function nomeLado(ev, j, l, d = 0) {
+  if (norm(j[l])) return String(j[l]).trim();
+  const r = j[l === 'a' ? 'refA' : 'refB']; if (!r || d > 12) return '';
+  if (r.t === 'g') {
+    const c = catDe(ev, j.catId); if (!c || !c.grupos || !c.grupos[r.g]) return '';
+    const gj = ev.jogos.filter(x => x.catId === c.id && x.grupo === r.g);
+    if (!gj.length || !gj.every(temPlacar)) return '';
+    return classificacao(ev, c, r.g)[r.pos - 1]?.nome || '';
+  }
+  const src = ev.jogos.find(x => x.id === r.jogo); if (!src) return '';
+  const w = vencedor(src); if (!w) return '';
+  return nomeLado(ev, src, r.t === 'v' ? w : (w === 'a' ? 'b' : 'a'), d + 1);
+}
+function rotuloLado(ev, j, l) {
+  const r = j[l === 'a' ? 'refA' : 'refB']; if (!r) return 'A definir';
+  if (r.t === 'g') return `${r.pos}º do Grupo ${LETRAS[r.g]}`;
+  const src = ev.jogos.find(x => x.id === r.jogo);
+  return (r.t === 'v' ? 'Vencedor ' : 'Perdedor ') + (src?.fase ? 'da ' + src.fase.replace(/^Final/, 'final').replace(/^Semifinal/, 'semifinal').replace(/^Quartas de final/, 'quartas').replace(/^Oitavas de final/, 'oitavas').replace(/^1ª fase/, '1ª fase') : 'jogo');
+}
+const ladoTxt = (ev, j, l) => nomeLado(ev, j, l) || rotuloLado(ev, j, l);
+
+/* ---------- Geração da tabela ---------- */
+function gerarTabela(ev, manter = true) {
+  const cfg = ev.config, gap = +cfg.intervalo || 0, rest = +cfg.descanso || 0, maxDia = +cfg.maxPorDia || 0;
+  const dias = diasOrd(ev).filter(d => toMin(d.inicio) != null && toMin(d.fim) != null);
+  const estrut = c => c.formato === 'grupos' || c.formato === 'mata';
+  // Categorias de grupos/mata-mata que já têm placar ficam como estão
+  const travadas = new Set(manter ? ev.categorias.filter(c => estrut(c) && ev.jogos.some(j => j.catId === c.id && temPlacar(j))).map(c => c.id) : []);
+  const fixos = manter ? ev.jogos.filter(j => j.manual || temPlacar(j) || travadas.has(j.catId)) : [];
+  const court = {}, team = {}, cnt = {}, feito = {};
+  const book = (j, c) => {
+    const s = toMin(j.inicio); if (s == null || !j.dia) return;
+    const e = s + durJogo(ev, j); feito[j.id] = { dia: j.dia, e };
+    if (j.quadraId) ((court[j.dia] ||= {})[j.quadraId] ||= []).push([s, e]);
+    if (c) for (const t of [nomeLado(ev, j, 'a'), nomeLado(ev, j, 'b')].filter(Boolean)) {
+      ((team[j.dia] ||= {})[teamKey(c, t)] ||= []).push([s, e]);
+      const k = c.id + '|' + norm(t); (cnt[j.dia] ||= {})[k] = ((cnt[j.dia] || {})[k] || 0) + 1;
+    }
+  };
+  fixos.forEach(j => book(j, catDe(ev, j.catId)));
+
+  const fila = [];
+  ev.categorias.forEach((c, ci) => {
+    if (travadas.has(c.id)) return;
+    let js = montarJogos(ev, c);
+    if (!estrut(c)) {   // não repete confrontos que já estão fixos
+      const ja = {}; fixos.filter(j => j.catId === c.id).forEach(j => { const k = [norm(j.a), norm(j.b)].sort().join('|'); ja[k] = (ja[k] || 0) + 1; });
+      js = js.filter(j => { const k = [norm(j.a), norm(j.b)].sort().join('|'); if (ja[k]) { ja[k]--; return false; } return true; });
+    }
+    js.forEach((j, i) => fila.push({ j, c, ci, i }));
+  });
+  fila.sort((x, y) => x.j.ordem - y.j.ordem || x.ci - y.ci || x.i - y.i);
+
+  const livre = (lst, s, e, folga) => !(lst || []).some(([x, y]) => s < y + folga && x < e + folga);
+  const novos = [], sobra = [];
+  for (const { j, c } of fila) {
+    const m = modDe(ev, c.modalidadeId); const dur = (m && +m.duracao) || 20;
+    const permitidas = m && m.quadras && m.quadras.length ? m.quadras : null;
+    const A = nomeLado(ev, j, 'a'), Bn = nomeLado(ev, j, 'b');
+    // depende de outros jogos (mata-mata): só depois que eles terminarem
+    const deps = (j.deps || []).map(id => feito[id]);
+    if (deps.some(x => !x)) { sobra.push(j); continue; }
+    const depDia = deps.reduce((mx, x) => x.dia > mx ? x.dia : mx, '');
+    let achou = null;
+    for (const d of dias) {
+      if (depDia && d.data < depDia) continue;
+      const depFim = deps.filter(x => x.dia === d.data).reduce((mx, x) => Math.max(mx, x.e + rest), -1);
+      const kA = c.id + '|' + norm(A), kB = c.id + '|' + norm(Bn);
+      if (maxDia && ((A && ((cnt[d.data] || {})[kA] || 0) >= maxDia) || (Bn && ((cnt[d.data] || {})[kB] || 0) >= maxDia))) continue;
+      const qs = quadrasDoDia(ev, d).filter(id => !permitidas || permitidas.includes(id));
+      if (!qs.length) continue;
+      const ini = toMin(d.inicio), fim = toMin(d.fim);
+      const cands = new Set([ini, depFim]);
+      Object.values(court[d.data] || {}).forEach(l => l.forEach(([, e]) => cands.add(e + gap)));
+      Object.values(team[d.data] || {}).forEach(l => l.forEach(([, e]) => cands.add(e + rest)));
+      const ts = [...cands].filter(t => t >= ini && t >= depFim).sort((x, y) => x - y);
+      const tA = A && (team[d.data] || {})[teamKey(c, A)], tB = Bn && (team[d.data] || {})[teamKey(c, Bn)];
+      for (const t of ts) {
+        if (t + dur > fim) break;
+        if (!livre(tA, t, t + dur, rest) || !livre(tB, t, t + dur, rest)) continue;
+        const qd = qs.find(id => livre((court[d.data] || {})[id], t, t + dur, gap));
+        if (qd) { achou = { dia: d.data, inicio: fromMin(t), quadraId: qd }; break; }
+      }
+      if (achou) break;
+    }
+    if (achou) { Object.assign(j, achou); book(j, c); novos.push(j); } else sobra.push(j);
+  }
+  return { jogos: ordenarJogos(ev, [...fixos, ...novos]), sobra, fixos: fixos.length, novos: novos.length };
+}
+function ordenarJogos(ev, js) {
+  const qi = id => { const i = ev.quadras.findIndex(q => q.id === id); return i < 0 ? 99 : i; };
+  return js.sort((x, y) => (x.dia || '9').localeCompare(y.dia || '9') || (toMin(x.inicio) ?? 9999) - (toMin(y.inicio) ?? 9999) || qi(x.quadraId) - qi(y.quadraId));
+}
+
+/* ---------- Conferência de conflitos ---------- */
+function conflitos(ev) {
+  const out = {}; const add = (id, m) => (out[id] ||= []).includes(m) || out[id].push(m);
+  const diasM = Object.fromEntries(ev.dias.map(d => [d.data, d]));
+  const js = ev.jogos.filter(j => j.dia && toMin(j.inicio) != null);
+  const fimDe = j => toMin(j.inicio) + durJogo(ev, j);
+  for (const j of ev.jogos) {
+    if (!j.dia || toMin(j.inicio) == null) { add(j.id, 'Sem dia ou horário'); continue; }
+    const d = diasM[j.dia], s = toMin(j.inicio), e = s + durJogo(ev, j);
+    if (!d) add(j.id, 'Data fora dos dias de rodada');
+    else {
+      if (s < toMin(d.inicio) || e > toMin(d.fim)) add(j.id, 'Fora do horário do dia');
+      if (j.quadraId && !quadrasDoDia(ev, d).includes(j.quadraId)) add(j.id, 'Quadra não liberada nesse dia');
+    }
+    if (!j.quadraId) add(j.id, 'Sem quadra');
+    if ((!norm(j.a) && !j.refA) || (!norm(j.b) && !j.refB)) add(j.id, 'Falta time');
+    for (const id of j.deps || []) {
+      const p = ev.jogos.find(x => x.id === id);
+      if (p && p.dia && toMin(p.inicio) != null && (p.dia > j.dia || (p.dia === j.dia && fimDe(p) > s))) { add(j.id, 'Antes do jogo que define um dos times'); break; }
+    }
+  }
+  for (let i = 0; i < js.length; i++) for (let k = i + 1; k < js.length; k++) {
+    const x = js[i], y = js[k]; if (x.dia !== y.dia) continue;
+    const xs = toMin(x.inicio), xe = xs + durJogo(ev, x), ys = toMin(y.inicio), ye = ys + durJogo(ev, y);
+    if (!(xs < ye && ys < xe)) continue;
+    if (x.quadraId && x.quadraId === y.quadraId) { add(x.id, 'Mesma quadra no mesmo horário'); add(y.id, 'Mesma quadra no mesmo horário'); }
+    const cx = catDe(ev, x.catId), cy = catDe(ev, y.catId);
+    if (cx && cy) {
+      const kx = [nomeLado(ev, x, 'a'), nomeLado(ev, x, 'b')].filter(Boolean).map(t => teamKey(cx, t)), ky = [nomeLado(ev, y, 'a'), nomeLado(ev, y, 'b')].filter(Boolean).map(t => teamKey(cy, t));
+      const t = kx.find(k => ky.includes(k));
+      if (t) { const nm = t.split('|')[2]; add(x.id, `Time em 2 jogos ao mesmo tempo (${nm})`); add(y.id, `Time em 2 jogos ao mesmo tempo (${nm})`); }
+    }
+  }
+  return out;
+}
+
+/* ---------- Classificação ---------- */
+function classificacao(ev, c, g = null) {
+  const p = ev.config.pontos || { v: 3, e: 1, d: 0 };
+  const lista = g == null ? timesDe(c) : (c.grupos?.[g] || []);
+  const T = {}; const novo = nome => ({ nome, J: 0, V: 0, E: 0, D: 0, GP: 0, GC: 0, P: 0 });
+  lista.forEach(t => T[norm(t)] = novo(t));
+  ev.jogos.filter(j => j.catId === c.id && temPlacar(j) && !j.fase && !j.refA && !j.refB && (g == null || j.grupo === g)).forEach(j => {
+    const a = T[norm(j.a)] ||= novo(j.a), b = T[norm(j.b)] ||= novo(j.b);
+    const x = +j.placarA, y = +j.placarB;
+    a.J++; b.J++; a.GP += x; a.GC += y; b.GP += y; b.GC += x;
+    if (x > y) { a.V++; b.D++; a.P += +p.v; b.P += +p.d; } else if (x < y) { b.V++; a.D++; b.P += +p.v; a.P += +p.d; } else { a.E++; b.E++; a.P += +p.e; b.P += +p.e; }
+  });
+  return Object.values(T).sort((x, y) => y.P - x.P || y.V - x.V || (y.GP - y.GC) - (x.GP - x.GC) || y.GP - x.GP || x.nome.localeCompare(y.nome));
+}
+
+/* ---------- Sorteio de equipes com jogadores (equilibrado pelos pesos) ---------- */
+function lerJogadores(txt) {
+  return txt.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+    const m = l.match(/^(.*?)[\s]*[;\t,|][\s]*(\d+(?:[.,]\d+)?)\s*$/);
+    return m ? { nome: m[1].trim(), peso: Math.max(0, +m[2].replace(',', '.')) } : { nome: l, peso: 3 };
+  }).filter(p => p.nome);
+}
+function equilibrarEquipes(jog, n) {
+  n = Math.max(2, Math.min(n, jog.length));
+  const ord = embaralhar(jog.map((_, i) => i)).sort((a, b) => jog[b].peso - jog[a].peso);
+  const eq = Array.from({ length: n }, () => []);
+  ord.forEach((pi, i) => { const r = Math.floor(i / n), k = i % n; eq[r % 2 ? n - 1 - k : k].push(pi); });
+  const soma = e => e.reduce((s, i) => s + jog[i].peso, 0);
+  for (let it = 0; it < 500; it++) {
+    const sums = eq.map(soma), mx = sums.indexOf(Math.max(...sums)), mn = sums.indexOf(Math.min(...sums)), diff = sums[mx] - sums[mn];
+    if (diff <= 0) break;
+    let best = null;
+    for (const a of eq[mx]) for (const b of eq[mn]) { const d = jog[a].peso - jog[b].peso; if (d > 0) { const nd = Math.abs(diff - 2 * d); if (nd < diff && (!best || nd < best.nd)) best = { a, b, nd }; } }
+    if (!best) break;
+    eq[mx] = eq[mx].filter(x => x !== best.a).concat(best.b); eq[mn] = eq[mn].filter(x => x !== best.b).concat(best.a);
+  }
+  return eq.map(e => e.map(i => jog[i]).sort((x, y) => y.peso - x.peso || x.nome.localeCompare(y.nome)));
+}
+
+/* ============================ Navegação ============================ */
+function lerHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  return { e: h.get('e') || new URLSearchParams(location.search).get('e') || '', tab: h.get('v') || 'dia', f: { dia: h.get('dia') || '', mod: h.get('mod') || '', serie: h.get('serie') || '', quadra: h.get('quadra') || '', time: h.get('time') || '' } };
+}
+function gravarHash() {
+  if (S.view !== 'evento' || !S.ev) return;
+  const h = new URLSearchParams({ e: S.ev.id });
+  if (S.tab !== 'dia') h.set('v', S.tab);
+  for (const [k, v] of Object.entries(S.f)) if (v) h.set(k, v);
+  history.replaceState(null, '', '#' + h.toString());
+}
+
+async function abrirHome() {
+  S.view = 'home'; S.ev = null; history.replaceState(null, '', location.pathname + location.search);
+  render();
+  try { S.eventos = await (S.editor ? store.listAll() : store.listPublic()); }
+  catch (e) { S.eventos = []; S.erro = msgErr(e); }
+  render();
+}
+async function abrirEvento(id, keepFilters) {
+  let ev = S.eventos.find(e => e.id === id);
+  try { if (!ev) ev = await store.get(id); } catch (e) { ev = null; }
+  if (!ev) { toast('Tabela não encontrada.'); return abrirHome(); }
+  S.ev = ev; S.view = 'evento';
+  if (!keepFilters) { S.f = { dia: '', mod: '', serie: '', quadra: '', time: '' }; S.tab = 'dia'; }
+  render(); scrollTo(0, 0);
+}
+
+/* ============================ Render ============================ */
+const app = $('#app');
+function render() {
+  $('#btnArea').textContent = S.editor ? (S.view === 'editor' ? 'Ver como público' : 'Editar') : (S.user ? 'Sair' : 'Área do professor');
+  $('#who').textContent = S.user ? S.user.email : '';
+  if (!store) { app.innerHTML = `<div class="card empty"><b>Não foi possível carregar</b>Confira a sua conexão e recarregue a página.</div>`; return; }
+  if (S.view === 'home') return renderHome();
+  if (S.view === 'evento') return renderEvento();
+  if (S.view === 'editor') return renderEditor();
+}
+
+function renderHome() {
+  const evs = [...S.eventos].sort((a, b) => (primeiroDia(b) || '').localeCompare(primeiroDia(a) || ''));
+  app.innerHTML = `
+    <div class="hero"><img src="img/logo-tabela.png" alt="Tabela de Jogos BAND"><div><h1>Tabela de Jogos <i>Band</i></h1>
+      <p>Dias, horários e quadras de todos os jogos. Escolha um campeonato para ver os jogos por dia, a grade das quadras e a classificação.</p>
+      ${S.editor ? `<div style="margin-top:16px"><button class="btn red" id="novo">+ Nova tabela</button></div>` : ''}</div></div>
+    ${S.erro ? `<div class="alert err">${esc(S.erro)}</div>` : ''}
+    ${evs.length ? `<div class="evlist">${evs.map(e => `
+      <button class="evcard" data-ev="${esc(e.id)}"><b>${esc(e.nome)}</b>
+        <div class="small muted">${esc(periodo(e))}</div>
+        <div class="small muted" style="margin-top:8px">${(e.jogos || []).length} jogos · ${(e.categorias || []).length} categorias</div>
+        ${S.editor ? `<div style="margin-top:10px">${e.publicado ? '<span class="pill ok">Publicada</span>' : '<span class="pill warn">Rascunho (só você vê)</span>'}</div>` : ''}
+      </button>`).join('')}</div>`
+      : `<div class="card empty"><b>Nenhuma tabela publicada ainda</b>${S.editor ? 'Clique em <b>+ Nova tabela</b> para montar a primeira.' : 'Volte mais tarde.'}</div>`}`;
+  $$('[data-ev]').forEach(b => b.onclick = () => S.editor ? abrirEditor(b.dataset.ev) : abrirEvento(b.dataset.ev));
+  const n = $('#novo'); if (n) n.onclick = () => { const ev = novoEvento(); S.eventos.push(ev); S.ev = ev; S.view = 'editor'; S.step = 0; S.dirty = true; S.priv = { sorteios: [] }; salvarJa(); render(); };
+}
+const primeiroDia = e => diasOrd(e)[0]?.data;
+function periodo(e) {
+  const ds = diasOrd(e); if (!ds.length) return 'Sem datas ainda';
+  if (ds.length === 1) return cap(fmtDia(ds[0].data));
+  return `${fmtDM(ds[0].data)} a ${fmtDM(ds[ds.length - 1].data)} · ${ds.length} dias de rodada`;
+}
+
+/* ---------- Página pública do evento ---------- */
+function filtrarJogos(ev, f, ignorarDia) {
+  return ev.jogos.filter(j => {
+    const c = catDe(ev, j.catId); if (!c) return false;
+    if (!j.dia) return false;
+    if (!ignorarDia && f.dia && j.dia !== f.dia) return false;
+    if (f.mod && c.modalidadeId !== f.mod) return false;
+    if (f.serie && c.serie !== f.serie) return false;
+    if (f.quadra && j.quadraId !== f.quadra) return false;
+    if (f.time && norm(nomeLado(ev, j, 'a')) !== norm(f.time) && norm(nomeLado(ev, j, 'b')) !== norm(f.time)) return false;
+    return true;
+  });
+}
+function renderEvento() {
+  const ev = S.ev, f = S.f;
+  const series = [...new Set(ev.categorias.map(c => c.serie))].sort((a, b) => SERIES.indexOf(a) - SERIES.indexOf(b) || a.localeCompare(b));
+  const cats = ev.categorias.filter(c => (!f.serie || c.serie === f.serie) && (!f.mod || c.modalidadeId === f.mod));
+  const times = [...new Set(cats.flatMap(timesDe))].sort((a, b) => a.localeCompare(b, 'pt', { numeric: true }));
+  const dias = diasOrd(ev).filter(d => ev.jogos.some(j => j.dia === d.data));
+  const hoje = todayISO();
+  if (S.tab === 'grade' && !f.dia) f.dia = (dias.find(d => d.data >= hoje) || dias[0] || {}).data || '';
+  const opt = (v, t, sel) => `<option value="${esc(v)}"${v === sel ? ' selected' : ''}>${esc(t)}</option>`;
+  app.innerHTML = `
+    <div class="evhead">
+      <div><a class="small noprint" href="./jogos" id="voltar" style="text-decoration:none;font-weight:700">← Todas as tabelas</a>
+        <h1 style="margin-top:6px">${esc(ev.nome)}</h1><div class="sub">${esc(periodo(ev))}${ev.atualizadoEm ? ' · atualizada em ' + new Date(ev.atualizadoEm).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : ''}</div></div>
+      <div class="sp"></div>
+      <div class="noprint" style="display:flex;gap:8px">
+        <button class="btn sm" id="share">Copiar link</button>
+        <button class="btn sm" id="print">Imprimir</button>
+        ${S.editor ? `<button class="btn sm red" id="edit">Editar</button>` : ''}
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab${S.tab === 'dia' ? ' on' : ''}" data-tab="dia">Jogos por dia</button>
+      <button class="tab${S.tab === 'grade' ? ' on' : ''}" data-tab="grade">Grade das quadras</button>
+      <button class="tab${S.tab === 'classificacao' ? ' on' : ''}" data-tab="classificacao">Classificação</button>
+    </div>
+    ${S.tab !== 'classificacao' && dias.length > 1 ? `<div class="daychips">${S.tab === 'dia' ? `<button class="daychip${!f.dia ? ' on' : ''}" data-dia=""><small>Todos</small><b>${dias.length}</b></button>` : ''}${dias.map(d => `<button class="daychip${f.dia === d.data ? ' on' : ''}${d.data === hoje ? ' today' : ''}" data-dia="${d.data}"><small>${d.data === hoje ? 'Hoje' : esc(fmtSem(d.data))}</small><b>${fmtDM(d.data)}</b></button>`).join('')}</div>` : ''}
+    <div class="filters">
+      <label class="f">Modalidade<select data-f="mod">${opt('', 'Todas', f.mod)}${ev.modalidades.map(m => opt(m.id, m.nome, f.mod)).join('')}</select></label>
+      <label class="f">Série<select data-f="serie">${opt('', 'Todas', f.serie)}${series.map(s => opt(s, s, f.serie)).join('')}</select></label>
+      ${S.tab !== 'classificacao' ? `<label class="f">Turma / time<select data-f="time">${opt('', 'Todos', f.time)}${times.map(t => opt(t, t, f.time)).join('')}</select></label>
+      <label class="f">Quadra<select data-f="quadra">${opt('', 'Todas', f.quadra)}${ev.quadras.map(q => opt(q.id, q.nome, f.quadra)).join('')}</select></label>` : ''}
+    </div>
+    ${(f.mod || f.serie || f.time || f.quadra) ? `<div class="noprint" style="margin:-4px 0 12px"><button class="btn sm ghost" id="limpar">✕ Limpar filtros</button></div>` : ''}
+    <div id="conteudo"></div>`;
+  const ct = $('#conteudo');
+  if (S.tab === 'dia') ct.innerHTML = htmlPorDia(ev, filtrarJogos(ev, f));
+  if (S.tab === 'grade') ct.innerHTML = htmlGrade(ev, f);
+  if (S.tab === 'classificacao') ct.innerHTML = htmlClassificacao(ev, cats);
+
+  $('#voltar').onclick = e => { e.preventDefault(); abrirHome(); };
+  $$('[data-tab]').forEach(b => b.onclick = () => { S.tab = b.dataset.tab; if (S.tab === 'dia') S.f.dia = ''; render(); gravarHash(); });
+  $$('[data-dia]').forEach(b => b.onclick = () => { S.f.dia = b.dataset.dia; render(); gravarHash(); });
+  $$('[data-f]').forEach(s => s.onchange = () => { S.f[s.dataset.f] = s.value; if (s.dataset.f !== 'time' && S.f.time && !timesFiltrados().includes(S.f.time)) S.f.time = ''; render(); gravarHash(); });
+  const l = $('#limpar'); if (l) l.onclick = () => { Object.assign(S.f, { mod: '', serie: '', time: '', quadra: '' }); render(); gravarHash(); };
+  $('#print').onclick = () => print();
+  $('#share').onclick = async () => { try { await navigator.clipboard.writeText(location.href); toast('Link copiado'); } catch (e) { prompt('Copie o link:', location.href); } };
+  const ed = $('#edit'); if (ed) ed.onclick = () => abrirEditor(ev.id);
+  gravarHash();
+}
+function timesFiltrados() { const ev = S.ev, f = S.f; return ev.categorias.filter(c => (!f.serie || c.serie === f.serie) && (!f.mod || c.modalidadeId === f.mod)).flatMap(timesDe); }
+
+function htmlJogo(ev, j) {
+  const c = catDe(ev, j.catId), m = modDe(ev, c.modalidadeId), q = quadraDe(ev, j.quadraId);
+  const s = toMin(j.inicio), e = s + durJogo(ev, j), p = temPlacar(j);
+  const w = vencedor(j), wa = w === 'a', wb = w === 'b';
+  const lado = l => { const n = nomeLado(ev, j, l); return n ? esc(n) : `<i class="faint" style="font-weight:600">${esc(rotuloLado(ev, j, l))}</i>`; };
+  return `<div class="game" style="--mc:${corMod(ev, c.modalidadeId)}">
+    <div class="hr"><b>${esc(j.inicio)}</b><small>até ${fromMin(e)}</small></div>
+    <div class="mt"><div class="tags"><span class="tag">${esc(m?.nome || '')}</span><span class="tag g">${esc([c.serie, c.naipe].filter(Boolean).join(' · '))}</span>${j.grupo != null ? `<span class="tag g">Grupo ${LETRAS[j.grupo]}</span>` : ''}${j.fase ? `<span class="pill red">${esc(j.fase)}</span>` : j.rodada ? `<span class="tag g">Rodada ${j.rodada}</span>` : ''}</div>
+      <div class="vs"><span class="${wa ? 'win' : ''}">${lado('a')}</span>${p ? `<span class="sc">${esc(j.placarA)} × ${esc(j.placarB)}${+j.placarA === +j.placarB && j.venc ? ' <small style="font:600 11px Inter">(pên.)</small>' : ''}</span>` : '<span class="x">×</span>'}<span class="${wb ? 'win' : ''}">${lado('b')}</span></div></div>
+    <div class="court"><b>${esc(q?.nome || '—')}</b>${j.obs ? `<small>${esc(j.obs)}</small>` : ''}</div>
+  </div>`;
+}
+function htmlPorDia(ev, js) {
+  if (!js.length) return `<div class="card empty"><b>Nenhum jogo encontrado</b>Mude os filtros ou escolha outro dia.</div>`;
+  const porDia = {}; ordenarJogos(ev, [...js]).forEach(j => (porDia[j.dia] ||= []).push(j));
+  return Object.entries(porDia).map(([d, l]) => `<section class="dayblock"><h2>${esc(cap(fmtDia(d)))} <span class="pill">${l.length} jogo${l.length > 1 ? 's' : ''}</span></h2>
+    <div class="games">${l.map(j => htmlJogo(ev, j)).join('')}</div></section>`).join('');
+}
+function htmlGrade(ev, f) {
+  const d = ev.dias.find(x => x.data === f.dia);
+  if (!d) return `<div class="card empty"><b>Escolha um dia</b></div>`;
+  const js = ordenarJogos(ev, filtrarJogos(ev, f));
+  const qs = quadrasDoDia(ev, d).filter(id => !f.quadra || id === f.quadra);
+  js.forEach(j => { if (j.quadraId && !qs.includes(j.quadraId)) qs.push(j.quadraId); });
+  if (!qs.length) return `<div class="card empty"><b>Sem quadras nesse dia</b></div>`;
+  return `<h2 style="font-size:20px;margin-bottom:10px">${esc(cap(fmtDia(d.data)))} <span class="small muted" style="font-family:Inter;font-weight:600">${esc(d.inicio)}–${esc(d.fim)}</span></h2>
+  <div class="gridday">${qs.map(id => { const l = js.filter(j => j.quadraId === id); return `<div class="gridcol"><h3>${esc(quadraDe(ev, id)?.nome || '—')}</h3><div class="cells">${l.length ? l.map(j => { const c = catDe(ev, j.catId); return `<div class="cell" style="--mc:${corMod(ev, c.modalidadeId)}"><div><b>${esc(j.inicio)}</b><span class="t">${esc(modDe(ev, c.modalidadeId)?.nome || '')} · ${esc(c.serie)}${c.naipe ? ' ' + esc(c.naipe) : ''}</span></div><div class="v">${esc(ladoTxt(ev, j, 'a'))} ${temPlacar(j) ? `${esc(j.placarA)} × ${esc(j.placarB)}` : '×'} ${esc(ladoTxt(ev, j, 'b'))}</div>${j.fase ? `<div class="small" style="color:var(--red2);font-weight:700">${esc(j.fase)}</div>` : ''}</div>`; }).join('') : '<div class="small faint" style="padding:6px">Livre</div>'}</div></div>`; }).join('')}</div>`;
+}
+function tabelaClass(ev, c, g) {
+  const rows = classificacao(ev, c, g), K = c.formato === 'grupos' ? (+c.classif || 2) : 0;
+  return `<div style="overflow-x:auto"><table class="std"><thead><tr><th>#</th><th>Time</th><th>P</th><th>J</th><th>V</th><th>E</th><th>D</th><th>GP</th><th>GC</th><th>SG</th></tr></thead><tbody>
+    ${rows.map((r, i) => `<tr${K && i < K ? ' style="background:#effaf3"' : ''}><td>${i + 1}</td><td>${esc(r.nome)}</td><td><b>${r.P}</b></td><td>${r.J}</td><td>${r.V}</td><td>${r.E}</td><td>${r.D}</td><td>${r.GP}</td><td>${r.GC}</td><td>${r.GP - r.GC}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function htmlChave(ev, c) {
+  const ks = ev.jogos.filter(j => j.catId === c.id && j.mm);
+  if (!ks.length) return '';
+  const rs = [...new Set(ks.map(j => j.mm))].sort((a, b) => a - b);
+  const card = j => { const w = vencedor(j); const l = s => { const n = nomeLado(ev, j, s); return `<div class="bk-t${w === s ? ' win' : ''}"><span>${n ? esc(n) : `<i>${esc(rotuloLado(ev, j, s))}</i>`}</span><b>${temPlacar(j) ? esc(s === 'a' ? j.placarA : j.placarB) : ''}</b></div>`; };
+    return `<div class="bk"><div class="bk-h">${esc(j.fase)}${j.dia ? ` · ${fmtDM(j.dia)} ${esc(j.inicio)}` : ''}</div>${l('a')}${l('b')}</div>`; };
+  return `<div class="bracket">${rs.map(r => `<div class="bk-col">${ks.filter(j => j.mm === r).map(card).join('')}</div>`).join('')}</div>`;
+}
+function htmlClassificacao(ev, cats) {
+  if (!cats.length) return `<div class="card empty"><b>Nenhuma categoria</b></div>`;
+  return cats.map(c => {
+    const f = c.formato || 'turno', cor = corMod(ev, c.modalidadeId);
+    let corpo = '';
+    if (f === 'grupos' && c.grupos) corpo = c.grupos.map((g, gi) => `<div class="gtit">Grupo ${LETRAS[gi]}</div>${tabelaClass(ev, c, gi)}`).join('') + `<div class="gtit">Mata-mata</div>${htmlChave(ev, c) || '<div class="small muted" style="padding:10px 14px">A chave aparece quando a tabela for gerada.</div>'}`;
+    else if (f === 'mata') corpo = htmlChave(ev, c) || `<div class="small muted" style="padding:12px 14px;background:#fff">A chave aparece quando a tabela for gerada.</div>`;
+    else corpo = classificacao(ev, c).some(r => r.J) ? tabelaClass(ev, c, null) : `<div class="small muted" style="padding:12px 14px;background:#fff">Ainda sem resultados. Times: ${timesDe(c).map(esc).join(', ')}</div>`;
+    return `<div class="stdbox" style="--mc:${cor}"><h3>${esc(catNome(ev, c))} <span class="small muted" style="font-family:Inter;font-weight:600">· ${esc(FORMATOS[f])}</span></h3>${corpo}</div>`;
+  }).join('') + `<div class="small faint">Vitória ${ev.config.pontos?.v ?? 3} pts · empate ${ev.config.pontos?.e ?? 1} · derrota ${ev.config.pontos?.d ?? 0}. Desempate: vitórias, saldo, gols/pontos marcados. Em verde, quem se classifica no grupo.</div>`;
+}
+
+/* ============================ Editor ============================ */
+const STEPS = ['Campeonato', 'Quadras', 'Dias e horários', 'Quadras por data', 'Modalidades', 'Montar equipes (opcional)', 'Séries, times e formato', 'Tabela e placares'];
+const ULT = STEPS.length - 1;
+async function abrirEditor(id) {
+  if (!S.editor) return pedirLogin();
+  let ev = S.eventos.find(e => e.id === id) || (S.ev && S.ev.id === id ? S.ev : null);
+  try { ev = (await store.get(id)) || ev; } catch (e) { }
+  if (!ev) return toast('Tabela não encontrada.');
+  S.ev = ev; S.view = 'editor'; S.step = ev.jogos.length ? ULT : 0; S.priv = null; carregarPriv(ev.id); S.gerado = null;
+  history.replaceState(null, '', location.pathname + location.search);
+  render(); scrollTo(0, 0);
+}
+let saveT = null;
+function mudou(rerender = true) { S.dirty = true; S.ev.atualizadoEm = new Date().toISOString(); clearTimeout(saveT); saveT = setTimeout(salvarJa, 900); if (rerender) render(); else pintarSave(); }
+async function salvarJa() {
+  clearTimeout(saveT); if (!S.ev || !S.dirty) return;
+  S.saving = true; pintarSave();
+  const ev = S.ev;
+  try { await store.save(ev); if (S.ev === ev) { S.dirty = false; S.savedAt = new Date(); S.erroSave = ''; } const i = S.eventos.findIndex(e => e.id === ev.id); if (i >= 0) S.eventos[i] = ev; else S.eventos.push(ev); }
+  catch (e) { S.erroSave = msgErr(e); }
+  S.saving = false; pintarSave();
+}
+addEventListener('beforeunload', e => { if (S.dirty) { salvarJa(); e.preventDefault(); e.returnValue = ''; } });
+function pintarSave() {
+  const el = $('#saveState'); if (!el) return;
+  el.className = 'pill ' + (S.erroSave ? 'red' : S.dirty || S.saving ? 'warn' : 'ok');
+  el.textContent = S.erroSave ? 'Erro ao salvar: ' + S.erroSave : S.saving ? 'Salvando…' : S.dirty ? 'Alterações não salvas' : 'Salvo' + (S.savedAt ? ' às ' + S.savedAt.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '');
+}
+function stepDone(ev, i) {
+  return [!!ev.nome.trim(), ev.quadras.length > 0, ev.dias.length > 0 && ev.dias.every(d => toMin(d.inicio) != null && toMin(d.fim) > toMin(d.inicio)),
+    ev.dias.length > 0 && ev.dias.every(d => quadrasDoDia(ev, d).length), ev.modalidades.length > 0 && ev.modalidades.every(m => +m.duracao > 0),
+    !!(S.priv && (S.priv.sorteios || []).some(x => x.equipes)), ev.categorias.length > 0 && ev.categorias.every(c => timesDe(c).length >= 2), ev.jogos.length > 0][i];
+}
+function renderEditor() {
+  const ev = S.ev;
+  app.innerHTML = `
+    <div class="savebar">
+      <button class="btn sm ghost" id="sair">← Tabelas</button>
+      <h1 style="font-size:24px">${esc(ev.nome || 'Sem nome')}</h1>
+      <span id="saveState" class="pill"></span>
+      <div class="sp"></div>
+      <label class="switch" title="Quando ligado, qualquer pessoa vê esta tabela"><input type="checkbox" id="pub"${ev.publicado ? ' checked' : ''}> ${ev.publicado ? 'Publicada' : 'Rascunho'}</label>
+      <button class="btn sm" id="ver">Ver página pública</button>
+    </div>
+    <div class="edgrid">
+      <nav class="steps">${STEPS.map((s, i) => `<button class="step${i === S.step ? ' on' : ''}${stepDone(ev, i) ? ' done' : ''}" data-step="${i}"><span class="n">${stepDone(ev, i) && i !== S.step ? '✓' : i + 1}</span><span class="lbl">${s}</span></button>`).join('')}</nav>
+      <section class="card panel" id="panel"></section>
+    </div>`;
+  pintarSave();
+  $$('[data-step]').forEach(b => b.onclick = () => { S.step = +b.dataset.step; render(); });
+  $('#sair').onclick = async () => { await salvarJa(); abrirHome(); };
+  $('#ver').onclick = async () => { await salvarJa(); abrirEvento(ev.id); };
+  $('#pub').onchange = e => { ev.publicado = e.target.checked; mudou(); toast(ev.publicado ? 'Tabela publicada: qualquer pessoa pode ver' : 'Tabela voltou para rascunho'); };
+  const p = $('#panel');
+  [stepCampeonato, stepQuadras, stepDias, stepQuadrasData, stepModalidades, stepEquipes, stepSeries, stepTabela][S.step](p, ev);
+  if (S.step < ULT) {
+    const nav = document.createElement('div'); nav.className = 'nav2';
+    nav.innerHTML = `<span>${S.step > 0 ? `<button class="btn" data-go="${S.step - 1}">← Voltar</button>` : ''}</span><button class="btn red" data-go="${S.step + 1}">Próximo: ${STEPS[S.step + 1]} →</button>`;
+    p.appendChild(nav);
+    $$('[data-go]', nav).forEach(b => b.onclick = () => { S.step = +b.dataset.go; render(); scrollTo(0, 0); });
+  }
+}
+
+/* Passo 1 */
+function stepCampeonato(p, ev) {
+  const c = ev.config;
+  p.innerHTML = `<h2>Campeonato</h2><p class="lead">Nome da tabela e regras gerais para montar os horários.</p>
+    <div class="row"><label class="f" style="flex:2 1 260px">Nome<input type="text" id="nome" value="${esc(ev.nome)}" placeholder="Ex.: Interclasse 2027 · Fundamental II"></label></div>
+    <div class="row" style="margin-top:14px">
+      <label class="f">Intervalo entre jogos na mesma quadra (min)<input type="number" min="0" max="60" id="intervalo" value="${esc(c.intervalo)}"></label>
+      <label class="f">Descanso mínimo de um time entre jogos (min)<input type="number" min="0" max="240" id="descanso" value="${esc(c.descanso)}"></label>
+      <label class="f">Máximo de jogos por time no mesmo dia<select id="maxPorDia">${[1, 2, 3, 4, 0].map(n => `<option value="${n}"${+c.maxPorDia === n ? ' selected' : ''}>${n || 'Sem limite'}</option>`).join('')}</select></label>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <label class="f">Pontos por vitória<input type="number" min="0" id="pv" value="${esc(c.pontos?.v ?? 3)}"></label>
+      <label class="f">Pontos por empate<input type="number" min="0" id="pe" value="${esc(c.pontos?.e ?? 1)}"></label>
+      <label class="f">Pontos por derrota<input type="number" min="0" id="pd" value="${esc(c.pontos?.d ?? 0)}"></label>
+    </div>
+    <div class="subcard small muted">A duração máxima de cada jogo é definida por modalidade, no passo <b>Modalidades</b>.</div>
+    <div class="subcard"><b>Outras ações</b><div class="row" style="margin-top:10px">
+      <button class="btn sm" id="dup">Duplicar esta tabela</button>
+      <button class="btn sm danger" id="del">Excluir esta tabela</button></div></div>`;
+  $('#nome').oninput = e => { ev.nome = e.target.value; mudou(false); $('.savebar h1').textContent = ev.nome || 'Sem nome'; };
+  for (const k of ['intervalo', 'descanso']) $('#' + k).oninput = e => { c[k] = Math.max(0, +e.target.value || 0); mudou(false); };
+  $('#maxPorDia').onchange = e => { c.maxPorDia = +e.target.value; mudou(false); };
+  for (const [id, k] of [['pv', 'v'], ['pe', 'e'], ['pd', 'd']]) $('#' + id).oninput = e => { (c.pontos ||= { v: 3, e: 1, d: 0 })[k] = +e.target.value || 0; mudou(false); };
+  $('#dup').onclick = async () => { await salvarJa(); const n = clone(ev); n.id = uid(); n.nome = ev.nome + ' (cópia)'; n.publicado = false; n.jogos.forEach(j => { j.placarA = ''; j.placarB = ''; }); S.ev = n; S.eventos.push(n); S.dirty = true; S.priv = { sorteios: [] }; await salvarJa(); toast('Cópia criada (rascunho)'); render(); };
+  $('#del').onclick = async () => { if (!confirm(`Excluir a tabela "${ev.nome}"? Isso não pode ser desfeito.`)) return; clearTimeout(saveT); S.dirty = false; try { await store.remove(ev.id); S.eventos = S.eventos.filter(e => e.id !== ev.id); toast('Tabela excluída'); abrirHome(); } catch (e) { toast(msgErr(e)); } };
+}
+
+/* Passo 2 */
+function stepQuadras(p, ev) {
+  p.innerHTML = `<h2>Quadras</h2><p class="lead">Quais quadras (ou locais) podem ser usadas. A ordem aqui é a ordem de preferência na hora de montar a tabela.</p>
+    <div class="list">${ev.quadras.map((q, i) => `<div class="li"><span class="pill">${i + 1}</span><input type="text" data-q="${q.id}" value="${esc(q.nome)}">
+      <button class="btn sm ghost" data-up="${i}" ${i ? '' : 'disabled'} title="Subir">↑</button><button class="btn sm ghost danger" data-rm="${q.id}">Remover</button></div>`).join('') || '<div class="small muted">Nenhuma quadra ainda.</div>'}</div>
+    <form class="row" id="addQ"><label class="f">Nova quadra<input type="text" id="qn" placeholder="Ex.: Quadra 1, Ginásio, Quadra coberta"></label><button class="btn red">Adicionar</button></form>
+    ${!ev.quadras.length ? `<div style="margin-top:10px"><button class="btn sm" id="sug">Criar Quadra 1, 2 e 3</button></div>` : ''}`;
+  $('#addQ').onsubmit = e => { e.preventDefault(); const v = $('#qn').value.trim(); if (!v) return; v.split(/[,;\n]/).map(s => s.trim()).filter(Boolean).forEach(n => ev.quadras.push({ id: uid(), nome: n })); mudou(); $('#qn')?.focus(); };
+  $$('[data-q]').forEach(i => i.oninput = () => { quadraDe(ev, i.dataset.q).nome = i.value; mudou(false); });
+  $$('[data-rm]').forEach(b => b.onclick = () => {
+    const id = b.dataset.rm, n = ev.jogos.filter(j => j.quadraId === id).length;
+    if (n && !confirm(`${n} jogo(s) estão nessa quadra e ficarão sem quadra. Remover mesmo assim?`)) return;
+    ev.quadras = ev.quadras.filter(q => q.id !== id); ev.jogos.forEach(j => { if (j.quadraId === id) j.quadraId = ''; });
+    ev.dias.forEach(d => d.quadras = (d.quadras || []).filter(x => x !== id)); ev.modalidades.forEach(m => m.quadras = (m.quadras || []).filter(x => x !== id)); mudou();
+  });
+  $$('[data-up]').forEach(b => b.onclick = () => { const i = +b.dataset.up; [ev.quadras[i - 1], ev.quadras[i]] = [ev.quadras[i], ev.quadras[i - 1]]; mudou(); });
+  const s = $('#sug'); if (s) s.onclick = () => { ['Quadra 1', 'Quadra 2', 'Quadra 3'].forEach(n => ev.quadras.push({ id: uid(), nome: n })); mudou(); };
+  if (!ev.quadras.length) $('#qn').focus();
+}
+
+/* Passo 3 */
+function stepDias(p, ev) {
+  const ds = diasOrd(ev);
+  const ult = ds[ds.length - 1];
+  const sem = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+  p.innerHTML = `<h2>Dias e horários</h2><p class="lead">Os dias das rodadas e o horário de início e fim dos jogos em cada dia. O último jogo do dia termina até o horário de fim.</p>
+    <div class="subcard" style="margin-top:0"><b>Adicionar dias</b>
+      <div class="row" style="margin-top:10px">
+        <label class="f">De<input type="date" id="d1" value="${ult ? '' : todayISO()}"></label>
+        <label class="f">Até (opcional)<input type="date" id="d2"></label>
+        <label class="f">Início<input type="time" id="hi" value="${esc(ult?.inicio || '12:30')}"></label>
+        <label class="f">Fim<input type="time" id="hf" value="${esc(ult?.fim || '14:00')}"></label>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><span class="small muted">Nos dias da semana:</span>${sem.map((s, i) => `<label class="chk"><input type="checkbox" data-sem="${i}"${i >= 1 && i <= 5 ? ' checked' : ''}> ${s}</label>`).join('')}</div>
+      <div style="margin-top:12px"><button class="btn red" id="addD">Adicionar</button> <span class="small muted" id="addInfo"></span></div>
+    </div>
+    ${ds.length ? `<div class="matrix" style="margin-top:16px"><table><thead><tr><th>Dia</th><th>Início</th><th>Fim</th><th>Jogos</th><th></th></tr></thead><tbody>
+      ${ds.map(d => `<tr><td><b>${esc(cap(fmtDia(d.data)))}</b></td><td><input type="time" data-h="inicio" data-d="${d.id}" value="${esc(d.inicio)}"></td><td><input type="time" data-h="fim" data-d="${d.id}" value="${esc(d.fim)}"></td>
+      <td>${ev.jogos.filter(j => j.dia === d.data).length}</td><td><button class="btn sm ghost danger" data-rmd="${d.id}">Remover</button></td></tr>`).join('')}</tbody></table></div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="todos">Aplicar o horário do primeiro dia a todos</button></div>` : '<div class="small muted" style="margin-top:12px">Nenhum dia ainda.</div>'}`;
+  $('#addD').onclick = () => {
+    const a = $('#d1').value, b = $('#d2').value || a, hi = $('#hi').value, hf = $('#hf').value;
+    if (!a) return toast('Escolha a data.');
+    if (toMin(hf) <= toMin(hi)) return toast('O fim precisa ser depois do início.');
+    const sems = $$('[data-sem]').filter(x => x.checked).map(x => +x.dataset.sem);
+    let n = 0; const fim = parseISO(b < a ? a : b);
+    for (let d = parseISO(a); d <= fim; d.setDate(d.getDate() + 1)) {
+      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      if (a !== b && !sems.includes(d.getDay())) continue;
+      if (ev.dias.some(x => x.data === iso)) continue;
+      ev.dias.push({ id: uid(), data: iso, inicio: hi, fim: hf, quadras: ev.quadras.map(q => q.id) }); n++;
+    }
+    if (!n) return toast('Nenhum dia novo nesse período.');
+    toast(`${n} dia(s) adicionado(s)`); mudou();
+  };
+  $$('[data-h]').forEach(i => i.onchange = () => { ev.dias.find(d => d.id === i.dataset.d)[i.dataset.h] = i.value; mudou(false); });
+  $$('[data-rmd]').forEach(b => b.onclick = () => {
+    const d = ev.dias.find(x => x.id === b.dataset.rmd), n = ev.jogos.filter(j => j.dia === d.data).length;
+    if (n && !confirm(`${n} jogo(s) estão nesse dia e ficarão sem data. Remover mesmo assim?`)) return;
+    ev.dias = ev.dias.filter(x => x !== d); ev.jogos.forEach(j => { if (j.dia === d.data) { j.dia = ''; j.inicio = ''; } }); mudou();
+  });
+  const t = $('#todos'); if (t) t.onclick = () => { const f = ds[0]; ev.dias.forEach(d => { d.inicio = f.inicio; d.fim = f.fim; }); mudou(); };
+}
+
+/* Passo 4 */
+function stepQuadrasData(p, ev) {
+  const ds = diasOrd(ev);
+  if (!ev.quadras.length || !ds.length) { p.innerHTML = `<h2>Quadras por data</h2><div class="alert warn">Cadastre antes as <b>quadras</b> e os <b>dias</b>.</div>`; return; }
+  p.innerHTML = `<h2>Quadras por data</h2><p class="lead">Marque quais quadras estarão disponíveis em cada dia. Desmarque, por exemplo, quando uma quadra estiver ocupada por outro evento.</p>
+    <div class="matrix"><table><thead><tr><th>Dia</th>${ev.quadras.map(q => `<th><label class="chk" title="Marcar/desmarcar a coluna"><input type="checkbox" data-col="${q.id}"${ds.every(d => (d.quadras || []).includes(q.id)) ? ' checked' : ''}> ${esc(q.nome)}</label></th>`).join('')}</tr></thead><tbody>
+    ${ds.map(d => `<tr><td><b>${esc(cap(fmtDia(d.data, { short: true })))}</b> <span class="small faint">${esc(d.inicio)}–${esc(d.fim)}</span></td>${ev.quadras.map(q => `<td><input type="checkbox" data-dq="${d.id}|${q.id}"${(d.quadras || []).includes(q.id) ? ' checked' : ''} aria-label="${esc(q.nome)} em ${esc(fmtDM(d.data))}"></td>`).join('')}</tr>`).join('')}
+    </tbody></table></div>`;
+  $$('[data-dq]').forEach(i => i.onchange = () => { const [di, qi] = i.dataset.dq.split('|'); const d = ev.dias.find(x => x.id === di); d.quadras = (d.quadras || []).filter(x => x !== qi); if (i.checked) d.quadras.push(qi); mudou(); });
+  $$('[data-col]').forEach(i => i.onchange = () => { ev.dias.forEach(d => { d.quadras = (d.quadras || []).filter(x => x !== i.dataset.col); if (i.checked) d.quadras.push(i.dataset.col); }); mudou(); });
+}
+
+/* Passo 5 */
+function stepModalidades(p, ev) {
+  const faltam = MODS_SUG.filter(([n]) => !ev.modalidades.some(m => norm(m.nome) === norm(n)));
+  p.innerHTML = `<h2>Modalidades</h2><p class="lead">Cada modalidade com a <b>duração máxima de cada jogo</b>. Se uma modalidade só pode acontecer em certas quadras (ex.: vôlei só na quadra com rede), marque quais.</p>
+    <div class="list">${ev.modalidades.map((m, i) => `<div class="li" style="border-left:5px solid ${corMod(ev, m.id)}">
+      <input type="text" data-mn="${m.id}" value="${esc(m.nome)}" aria-label="Nome">
+      <label class="chk">Duração <input type="number" min="5" max="180" style="width:72px" data-md="${m.id}" value="${esc(m.duracao)}"> min</label>
+      <span class="small muted">Quadras:</span>${ev.quadras.map(q => `<label class="chk small"><input type="checkbox" data-mq="${m.id}|${q.id}"${!(m.quadras || []).length || m.quadras.includes(q.id) ? ' checked' : ''}> ${esc(q.nome)}</label>`).join('') || '<span class="small faint">cadastre quadras</span>'}
+      <button class="btn sm ghost danger" data-rmm="${m.id}">Remover</button></div>`).join('') || '<div class="small muted">Nenhuma modalidade ainda.</div>'}</div>
+    <form class="row" id="addM"><label class="f">Nova modalidade<input type="text" id="mn" placeholder="Ex.: Futsal"></label><label class="f" style="flex:0 0 140px">Duração (min)<input type="number" id="md" min="5" value="20"></label><button class="btn red">Adicionar</button></form>
+    ${faltam.length ? `<div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="small muted">Atalhos:</span>${faltam.map(([n, d]) => `<button class="btn sm" data-sug="${esc(n)}|${d}">+ ${esc(n)} (${d} min)</button>`).join('')}</div>` : ''}`;
+  const add = (nome, dur) => ev.modalidades.push({ id: uid(), nome, duracao: dur, quadras: [] });
+  $('#addM').onsubmit = e => { e.preventDefault(); const n = $('#mn').value.trim(); if (!n) return; add(n, Math.max(5, +$('#md').value || 20)); mudou(); };
+  $$('[data-sug]').forEach(b => b.onclick = () => { const [n, d] = b.dataset.sug.split('|'); add(n, +d); mudou(); });
+  $$('[data-mn]').forEach(i => i.oninput = () => { modDe(ev, i.dataset.mn).nome = i.value; mudou(false); });
+  $$('[data-md]').forEach(i => i.oninput = () => { modDe(ev, i.dataset.md).duracao = Math.max(1, +i.value || 0); mudou(false); });
+  $$('[data-mq]').forEach(i => i.onchange = () => {
+    const [mi, qi] = i.dataset.mq.split('|'); const m = modDe(ev, mi);
+    let l = (m.quadras || []).length ? m.quadras : ev.quadras.map(q => q.id);
+    l = l.filter(x => x !== qi); if (i.checked) l.push(qi);
+    m.quadras = l.length === ev.quadras.length ? [] : l; mudou();
+  });
+  $$('[data-rmm]').forEach(b => b.onclick = () => {
+    const id = b.dataset.rmm, cs = ev.categorias.filter(c => c.modalidadeId === id);
+    if (cs.length && !confirm(`Essa modalidade tem ${cs.length} categoria(s) e os jogos delas. Remover tudo?`)) return;
+    ev.modalidades = ev.modalidades.filter(m => m.id !== id); const ids = cs.map(c => c.id);
+    ev.categorias = ev.categorias.filter(c => !ids.includes(c.id)); ev.jogos = ev.jogos.filter(j => !ids.includes(j.catId)); mudou();
+  });
+}
+
+/* Passo 6 · Montar equipes com jogadores (dados privados: não aparecem na página pública) */
+async function carregarPriv(id) {
+  try { S.priv = (await store.getPriv(id)) || { sorteios: [] }; } catch (e) { S.priv = { sorteios: [], erro: msgErr(e) }; }
+  S.priv.sorteios ||= []; if (S.view === 'editor' && S.ev?.id === id) render();
+}
+let privT = null;
+function mudouPriv(rerender = true) {
+  clearTimeout(privT); const id = S.ev.id, d = S.priv;
+  privT = setTimeout(async () => { try { await store.savePriv(id, { sorteios: d.sorteios }); } catch (e) { toast('Erro ao salvar as equipes: ' + msgErr(e)); } }, 700);
+  if (rerender) render();
+}
+const CORES_EQ = ['Vermelho', 'Azul', 'Verde', 'Amarelo', 'Preto', 'Branco', 'Laranja', 'Roxo', 'Cinza', 'Rosa'];
+function stepEquipes(p, ev) {
+  if (!S.priv) { p.innerHTML = `<h2>Montar equipes</h2><p class="lead">Carregando…</p>`; return; }
+  const L = S.priv.sorteios; let sx = L.find(x => x.id === S.sorteio) || L[0];
+  p.innerHTML = `<h2>Montar equipes</h2><p class="lead">Opcional. Cole a lista de jogadores com um peso para cada um (1 = iniciante … 5 = muito forte) e o site sorteia equipes equilibradas. Depois é só levar as equipes para uma série. Os nomes dos alunos ficam só na área do professor, não aparecem na página pública.</p>
+    ${S.priv.erro ? `<div class="alert err">${esc(S.priv.erro)}</div>` : ''}
+    <div class="row" style="align-items:center">
+      ${L.length ? `<label class="f" style="flex:1 1 260px">Sorteio<select id="sxSel">${L.map(x => `<option value="${x.id}"${x === sx ? ' selected' : ''}>${esc(x.nome || 'Sem nome')}</option>`).join('')}</select></label>` : ''}
+      <button class="btn nogrow" id="sxNovo">+ Novo sorteio</button>
+    </div>
+    ${sx ? htmlSorteio(ev, sx) : `<div class="card empty" style="margin-top:14px;box-shadow:none"><b>Nenhum sorteio ainda</b>Clique em <b>+ Novo sorteio</b> para montar equipes a partir de uma lista de jogadores. Se as turmas já são os times, pode pular este passo.</div>`}`;
+  $('#sxNovo').onclick = () => { const x = { id: uid(), nome: 'Sorteio ' + (L.length + 1), texto: '', n: 2, nomes: '', equipes: null }; L.push(x); S.sorteio = x.id; mudouPriv(); };
+  const sel = $('#sxSel'); if (sel) sel.onchange = () => { S.sorteio = sel.value; render(); };
+  if (!sx) return;
+  const jog = lerJogadores(sx.texto || '');
+  $('#sxNome').oninput = e => { sx.nome = e.target.value; mudouPriv(false); };
+  $('#sxTxt').oninput = e => { sx.texto = e.target.value; const n = lerJogadores(sx.texto).length; $('#sxCount').textContent = `${n} jogador(es)`; mudouPriv(false); };
+  $('#sxN').oninput = e => { sx.n = Math.max(2, +e.target.value || 2); mudouPriv(false); };
+  $('#sxNomes').oninput = e => { sx.nomes = e.target.value; if (sx.equipes) { const ns = nomesEquipes(sx, sx.equipes.length); sx.equipes.forEach((q, i) => q.nome = ns[i]); } mudouPriv(false); };
+  $('#sxCores').onclick = () => { sx.nomes = CORES_EQ.slice(0, Math.max(2, +sx.n || 2)).join('\n'); mudouPriv(); };
+  $('#sxGo').onclick = () => {
+    const js = lerJogadores(sx.texto || ''), n = Math.max(2, +sx.n || 2);
+    if (js.length < n) return toast(`Precisa de pelo menos ${n} jogadores.`);
+    const ns = nomesEquipes(sx, n);
+    sx.equipes = equilibrarEquipes(js, n).map((l, i) => ({ nome: ns[i], jogadores: l })); mudouPriv();
+  };
+  $('#sxDel').onclick = () => { if (!confirm(`Apagar o sorteio "${sx.nome}"?`)) return; S.priv.sorteios = L.filter(x => x !== sx); S.sorteio = null; mudouPriv(); };
+  $$('[data-mv]').forEach(s => s.onchange = () => {
+    const [qi, pi] = s.dataset.mv.split('|').map(Number), to = +s.value; if (to === qi) return;
+    const [pl] = sx.equipes[qi].jogadores.splice(pi, 1); sx.equipes[to].jogadores.push(pl); mudouPriv();
+  });
+  $$('[data-eqn]').forEach(i => i.oninput = () => { sx.equipes[+i.dataset.eqn].nome = i.value; mudouPriv(false); });
+  const lev = $('#sxLevar'); if (lev) lev.onclick = () => {
+    const pesos = {}; sx.equipes.forEach(q => pesos[norm(q.nome)] = mediaPeso(q));
+    S.prefill = { times: sx.equipes.map(q => q.nome), pesos, serie: '' }; S.editCat = null; S.step = 6; render(); scrollTo(0, 0);
+    toast('Equipes levadas. Escolha a série e as modalidades.');
+  };
+  const cp = $('#sxCopiar'); if (cp) cp.onclick = async () => {
+    const t = sx.equipes.map(q => `${q.nome} (média ${mediaPeso(q)})\n` + q.jogadores.map(j => '- ' + j.nome).join('\n')).join('\n\n');
+    try { await navigator.clipboard.writeText(t); toast('Equipes copiadas'); } catch (e) { prompt('Copie:', t); }
+  };
+}
+const somaPeso = q => q.jogadores.reduce((s, j) => s + (+j.peso || 0), 0);
+const mediaPeso = q => q.jogadores.length ? Math.round(somaPeso(q) / q.jogadores.length * 10) / 10 : 0;
+function nomesEquipes(sx, n) { const l = (sx.nomes || '').split('\n').map(x => x.trim()).filter(Boolean); return Array.from({ length: n }, (_, i) => l[i] || `Equipe ${i + 1}`); }
+function htmlSorteio(ev, sx) {
+  const jog = lerJogadores(sx.texto || ''), eq = sx.equipes;
+  const somas = eq ? eq.map(somaPeso) : [];
+  const dif = eq ? Math.round((Math.max(...somas) - Math.min(...somas)) * 10) / 10 : 0;
+  return `<div class="subcard">
+    <div class="row"><label class="f" style="flex:2 1 260px">Nome do sorteio<input type="text" id="sxNome" value="${esc(sx.nome)}" placeholder="Ex.: 8º ano · Futsal"></label>
+      <label class="f" style="flex:0 1 150px">Nº de equipes<input type="number" id="sxN" min="2" max="32" value="${esc(sx.n || 2)}"></label></div>
+    <div class="row" style="margin-top:12px;align-items:stretch">
+      <label class="f" style="flex:2 1 300px">Jogadores (um por linha · peso depois do ponto e vírgula) <span class="faint" id="sxCount" style="font-weight:600">${jog.length} jogador(es)</span>
+        <textarea id="sxTxt" style="min-height:190px" placeholder="Ana; 5&#10;Bruno; 2&#10;Carla; 4&#10;Davi; 3&#10;(sem peso = 3)">${esc(sx.texto || '')}</textarea></label>
+      <label class="f" style="flex:1 1 180px">Nomes das equipes (opcional, um por linha)
+        <textarea id="sxNomes" style="min-height:150px" placeholder="Equipe 1&#10;Equipe 2">${esc(sx.nomes || '')}</textarea>
+        <button class="btn sm" id="sxCores" type="button" style="align-self:flex-start">Usar cores</button></label>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn red" id="sxGo">${eq ? 'Sortear de novo' : 'Sortear equipes equilibradas'}</button><span style="flex:1"></span><button class="btn sm ghost danger" id="sxDel">Apagar sorteio</button></div>
+  </div>
+  ${eq ? `<div class="alert ${dif <= 1 ? 'ok' : 'warn'}" style="margin-top:14px">Diferença de força entre a equipe mais forte e a mais fraca: <b>${dif}</b> ponto(s) de peso. Para trocar um jogador de equipe, use o seletor ao lado do nome.</div>
+    <div class="evlist" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">${eq.map((q, qi) => `<div class="card" style="padding:12px;border-top:4px solid ${CORES[qi % CORES.length]}">
+      <input type="text" data-eqn="${qi}" value="${esc(q.nome)}" style="width:100%;font-weight:700">
+      <div class="small muted" style="margin:6px 0">${q.jogadores.length} jogadores · soma ${Math.round(somaPeso(q) * 10) / 10} · média ${mediaPeso(q)}</div>
+      ${q.jogadores.map((j, pi) => `<div style="display:flex;align-items:center;gap:6px;padding:3px 0;border-top:1px solid var(--line)"><span style="flex:1;font-weight:600;font-size:14px">${esc(j.nome)}</span><span class="pill">${esc(j.peso)}</span>
+        <select data-mv="${qi}|${pi}" style="padding:3px 4px;font-size:12px;max-width:90px" aria-label="Mover ${esc(j.nome)}">${eq.map((o, oi) => `<option value="${oi}"${oi === qi ? ' selected' : ''}>${oi === qi ? 'Mover…' : esc(o.nome)}</option>`).join('')}</select></div>`).join('')}
+    </div>`).join('')}</div>
+    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn red" id="sxLevar">Usar estas equipes numa série →</button><button class="btn" id="sxCopiar">Copiar lista</button></div>` : ''}`;
+}
+
+/* Passo 7 · Séries, times, pesos e formato */
+function stepSeries(p, ev) {
+  if (!ev.modalidades.length) { p.innerHTML = `<h2>Séries, times e formato</h2><div class="alert warn">Cadastre antes as <b>modalidades</b>.</div>`; return; }
+  const cats = [...ev.categorias].sort((a, b) => (SERIES.indexOf(a.serie) - SERIES.indexOf(b.serie)) || a.serie.localeCompare(b.serie) || ev.modalidades.findIndex(m => m.id === a.modalidadeId) - ev.modalidades.findIndex(m => m.id === b.modalidadeId));
+  const ed = S.editCat ? catDe(ev, S.editCat) : null;
+  const pf = !ed && S.prefill ? S.prefill : null;
+  const base = ed || pf || {};
+  const fmt = base.formato || 'turno';
+  p.innerHTML = `<h2>Séries, times e formato</h2><p class="lead">Para cada série: as modalidades, os times (turmas ou equipes), o <b>peso</b> de cada time e o formato da disputa. Cada série + modalidade vira uma chave.</p>
+    <div class="subcard" style="margin-top:0" id="catForm"><b>${ed ? 'Editar ' + esc(catNome(ev, ed)) : 'Adicionar série'}</b>
+      <div class="row" style="margin-top:10px">
+        <label class="f">Série<input type="text" id="cs" list="seriesL" value="${esc(base.serie || '')}" placeholder="Ex.: 8º ano"><datalist id="seriesL">${SERIES.map(s => `<option value="${s}">`).join('')}</datalist></label>
+        <label class="f">Naipe<select id="cn">${NAIPES.map(n => `<option value="${n}"${(base.naipe || '') === n ? ' selected' : ''}>${n || '—'}</option>`).join('')}</select></label>
+      </div>
+      <div style="margin-top:12px"><span class="small muted" style="font-weight:700">Modalidades</span><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px">
+        ${ev.modalidades.map(m => `<label class="chk"><input type="${ed ? 'radio' : 'checkbox'}" name="cm" value="${m.id}"${ed && ed.modalidadeId === m.id ? ' checked' : ''}> ${esc(m.nome)}</label>`).join('')}</div></div>
+      <div class="row" style="margin-top:12px;align-items:stretch">
+        <label class="f" style="flex:1 1 220px">Times / turmas (um por linha)<textarea id="ct" style="min-height:150px" placeholder="8ºA&#10;8ºB&#10;8ºC">${esc((base.times || []).join('\n'))}</textarea>
+          <span style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-weight:500"><span class="small muted">Turmas:</span>${['A–C', 'A–D', 'A–E', 'A–F', 'A–H'].map(r => `<button type="button" class="btn sm" data-tur="${r}">${r}</button>`).join('')}</span></label>
+        <div style="flex:1 1 220px"><span class="small muted" style="font-weight:700">Peso de cada time</span> <span class="small faint">(1 = mais fraco · 5 = mais forte)</span>
+          <div id="pesos" style="display:flex;flex-direction:column;gap:4px;margin-top:6px;max-height:260px;overflow:auto"></div></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <label class="f" style="flex:2 1 260px">Formato<select id="cf">${Object.entries(FORMATOS).map(([k, v]) => `<option value="${k}"${fmt === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
+        <label class="f" data-so="grupos">Nº de grupos<select id="cg">${[1, 2, 3, 4, 5, 6, 8].map(n => `<option${(+base.nGrupos || 2) === n ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+        <label class="f" data-so="grupos">Classificam por grupo<select id="ck">${[1, 2, 3, 4].map(n => `<option${(+base.classif || 2) === n ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+        <label class="chk nogrow" data-so="grupos mata" style="padding-bottom:10px"><input type="checkbox" id="c3"${base.terceiro ? ' checked' : ''}> Disputa de 3º lugar</label>
+      </div>
+      <div class="small muted" id="fmtInfo" style="margin-top:8px"></div>
+      <div style="margin-top:12px;display:flex;gap:8px"><button class="btn red" id="salvaCat">${ed ? 'Salvar alterações' : 'Adicionar'}</button>${ed || pf ? '<button class="btn" id="cancCat">Cancelar</button>' : ''}</div>
+      <div class="small" id="catErr" style="color:var(--red2);margin-top:6px;font-weight:600"></div>
+    </div>
+    <div class="list" style="margin-top:16px">${cats.map(c => cardCat(ev, c)).join('') || '<div class="small muted">Nenhuma série cadastrada ainda.</div>'}</div>`;
+
+  // pesos editáveis, acompanhando a lista de times
+  const pesosAtuais = { ...(base.pesos || {}) };
+  const lerTimes = () => [...new Set($('#ct').value.split(/[\n,;]/).map(s => s.trim()).filter(Boolean))];
+  const pintaPesos = () => {
+    const ts = lerTimes();
+    $('#pesos').innerHTML = ts.length ? ts.map(t => `<label class="chk" style="justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 8px"><span style="font-weight:600">${esc(t)}</span>
+      <span style="display:flex;gap:2px">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="star" data-pt="${esc(t)}" data-pv="${n}" aria-label="Peso ${n}" style="all:unset;cursor:pointer;font-size:18px;line-height:1;color:${n <= (pesosAtuais[norm(t)] ?? 3) ? '#f2a900' : '#d2d2da'}">★</button>`).join('')}<span class="small muted" style="width:26px;text-align:right">${pesosAtuais[norm(t)] ?? 3}</span></span></label>`).join('') : '<span class="small faint">Digite os times ao lado.</span>';
+    $$('[data-pt]').forEach(b => b.onclick = () => { pesosAtuais[norm(b.dataset.pt)] = +b.dataset.pv; pintaPesos(); });
+    infoFmt();
+  };
+  const infoFmt = () => {
+    const f = $('#cf').value; $$('[data-so]').forEach(el => el.hidden = !el.dataset.so.split(' ').includes(f));
+    const tmp = { times: lerTimes(), formato: f, nGrupos: +$('#cg').value, classif: +$('#ck').value, terceiro: $('#c3').checked, pesos: pesosAtuais };
+    const n = tmp.times.length;
+    const txt = { turno: 'Todos jogam contra todos uma vez. Com pesos, o confronto entre os 2 mais fortes fica para a última rodada.',
+      returno: 'Todos jogam contra todos duas vezes (ida e volta).',
+      grupos: 'Os times são distribuídos nos grupos pelos pesos (os mais fortes ficam em grupos diferentes). Os melhores de cada grupo vão para o mata-mata, montado para que os fortes só se encontrem no fim.',
+      mata: 'Eliminatória simples. Pelos pesos, os mais fortes ficam em lados opostos da chave e só podem se enfrentar na final; se faltar time para fechar a chave, os mais fortes passam direto.' }[f];
+    $('#fmtInfo').innerHTML = `${txt}${n >= 2 ? ` <b>${jogosPrevistos(tmp)} jogos.</b>` : ''}`;
+  };
+  $('#ct').oninput = pintaPesos;
+  ['#cf', '#cg', '#ck', '#c3'].forEach(id => $(id).onchange = infoFmt);
+  pintaPesos();
+  $$('[data-tur]').forEach(b => b.onclick = () => {
+    const s = $('#cs').value.trim(); const base_ = (s.match(/^\d+\s*[ºª°]?/) || [''])[0].replace(/\s/g, '').replace('°', 'º');
+    const fim = b.dataset.tur.slice(-1); const l = []; for (let c = 65; c <= fim.charCodeAt(0); c++) l.push((base_ || '') + String.fromCharCode(c));
+    $('#ct').value = l.join('\n'); pintaPesos();
+  });
+  $('#salvaCat').onclick = () => {
+    const serie = $('#cs').value.trim(), naipe = $('#cn').value, formato = $('#cf').value;
+    const mods = $$('input[name=cm]').filter(x => x.checked).map(x => x.value);
+    const times = lerTimes();
+    const pesos = {}; times.forEach(t => { if (pesosAtuais[norm(t)] != null) pesos[norm(t)] = pesosAtuais[norm(t)]; });
+    const extra = { formato, nGrupos: +$('#cg').value, classif: +$('#ck').value, terceiro: $('#c3').checked, pesos };
+    const err = !serie ? 'Informe a série.' : !mods.length ? 'Marque ao menos uma modalidade.' : times.length < 2 ? 'Informe pelo menos 2 times.' : '';
+    if (err) { $('#catErr').textContent = err; return; }
+    if (ed) {
+      const antes = JSON.stringify([timesDe(ed).map(norm), ed.formato, ed.nGrupos, ed.classif, !!ed.terceiro, ed.pesos || {}]);
+      Object.assign(ed, { serie, naipe, modalidadeId: mods[0], times, ...extra });
+      if (antes !== JSON.stringify([times.map(norm), ed.formato, ed.nGrupos, ed.classif, !!ed.terceiro, ed.pesos])) {
+        ed.grupos = null;
+        ev.jogos = ev.jogos.filter(j => j.catId !== ed.id || j.manual || temPlacar(j));
+        toast('Categoria atualizada. Gere a tabela de novo para incluir as mudanças.');
+      } else toast('Categoria atualizada');
+      S.editCat = null;
+    } else {
+      let n = 0;
+      for (const mid of mods) { if (ev.categorias.some(c => norm(c.serie) === norm(serie) && c.modalidadeId === mid && norm(c.naipe) === norm(naipe))) continue; ev.categorias.push({ id: uid(), serie, naipe, modalidadeId: mid, times, ...extra }); n++; }
+      toast(n ? `${n} categoria(s) adicionada(s)` : 'Essa série já tem essas modalidades.');
+      S.prefill = null;
+    }
+    mudou();
+  };
+  const cc = $('#cancCat'); if (cc) cc.onclick = () => { S.editCat = null; S.prefill = null; render(); };
+  $$('[data-ec]').forEach(b => b.onclick = () => { S.editCat = b.dataset.ec; S.prefill = null; render(); $('#catForm').scrollIntoView({ behavior: 'smooth' }); });
+  $$('[data-rc]').forEach(b => b.onclick = () => {
+    const c = catDe(ev, b.dataset.rc), n = ev.jogos.filter(j => j.catId === c.id).length;
+    if (!confirm(`Remover ${catNome(ev, c)}${n ? ` e seus ${n} jogos` : ''}?`)) return;
+    ev.categorias = ev.categorias.filter(x => x !== c); ev.jogos = ev.jogos.filter(j => j.catId !== c.id); mudou();
+  });
+  $$('[data-sg]').forEach(b => b.onclick = () => {
+    const c = catDe(ev, b.dataset.sg);
+    if (ev.jogos.some(j => j.catId === c.id && temPlacar(j))) return toast('Essa categoria já tem placar: não dá para sortear os grupos de novo.');
+    c.grupos = sortearGrupos(c); ev.jogos = ev.jogos.filter(j => j.catId !== c.id || j.manual);
+    toast('Grupos sorteados. Gere a tabela de novo para criar os jogos.'); mudou();
+  });
+}
+function cardCat(ev, c) {
+  const ts = timesDe(c), nj = ev.jogos.filter(j => j.catId === c.id).length, f = c.formato || 'turno';
+  const temPeso = Object.values(c.pesos || {}).some(v => +v !== 3);
+  const pesoTag = t => temPeso ? ` <small style="color:#b07800">${'★'.repeat(Math.round(pesoDe(c, t)))}</small>` : '';
+  if (f === 'grupos' && !gruposValidos(c)) c.grupos = sortearGrupos(c);
+  return `<div class="catcard" style="--mc:${corMod(ev, c.modalidadeId)}">
+    <div class="grow"><b>${esc(catNome(ev, c))}</b> <span class="small muted">· ${ts.length} times · ${esc(FORMATOS[f])}${f === 'grupos' ? ` (${c.grupos.length} grupo${c.grupos.length > 1 ? 's' : ''}, ${c.classif || 2} classificam)` : ''}${(f === 'grupos' || f === 'mata') && c.terceiro ? ' · 3º lugar' : ''} · ${jogosPrevistos(c)} jogos${nj ? ` · ${nj} na tabela` : ''}</span>
+    ${f === 'grupos' ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">${c.grupos.map((g, gi) => `<div style="background:#f6f6f9;border-radius:8px;padding:5px 8px;font-size:13px"><b style="font-size:12px">Grupo ${LETRAS[gi]}</b><div class="teams" style="margin-top:3px">${g.map(t => `<span>${esc(t)}${pesoTag(t)}</span>`).join('')}</div></div>`).join('')}</div>`
+      : `<div class="teams">${ts.map(t => `<span>${esc(t)}${pesoTag(t)}</span>`).join('')}</div>`}
+    ${ts.length < 2 ? '<div class="small" style="color:var(--red2);margin-top:4px">Precisa de pelo menos 2 times.</div>' : ''}</div>
+    ${f === 'grupos' ? `<button class="btn sm" data-sg="${c.id}">Sortear grupos</button>` : ''}
+    <button class="btn sm" data-ec="${c.id}">Editar</button><button class="btn sm ghost danger" data-rc="${c.id}">Remover</button></div>`;
+}
+
+/* Passo 8 · Tabela e placares */
+function stepTabela(p, ev) {
+  const pend = [0, 1, 2, 4, 6].filter(i => !stepDone(ev, i));
+  const totalPrev = ev.categorias.reduce((s, c) => s + jogosPrevistos(c), 0);
+  const cap_ = diasOrd(ev).reduce((s, d) => s + Math.max(0, (toMin(d.fim) - toMin(d.inicio))) * quadrasDoDia(ev, d).length, 0);
+  const minNec = ev.categorias.reduce((s, c) => s + jogosPrevistos(c) * ((+modDe(ev, c.modalidadeId)?.duracao || 20) + (+ev.config.intervalo || 0)), 0);
+  const conf = conflitos(ev), nConf = Object.keys(conf).length;
+  const fixos = ev.jogos.filter(j => j.manual || temPlacar(j)).length;
+  const g = S.gerado;
+  p.innerHTML = `<h2>Tabela e placares</h2><p class="lead">Gere a tabela automaticamente e ajuste o que quiser: dia, horário, quadra, times e placar de cada jogo. No mata-mata, os vencedores avançam sozinhos conforme os placares.</p>
+    ${pend.length ? `<div class="alert warn">Antes de gerar, complete: ${pend.map(i => `<a href="#" data-goto="${i}">${STEPS[i]}</a>`).join(', ')}.</div>` : ''}
+    <div class="stats">
+      <div class="stat"><b>${totalPrev}</b><small>jogos previstos</small></div>
+      <div class="stat"><b>${ev.jogos.length}</b><small>jogos na tabela</small></div>
+      <div class="stat"><b>${Math.round(minNec / 60 * 10) / 10}h</b><small>de quadra necessárias</small></div>
+      <div class="stat"><b>${Math.round(cap_ / 60 * 10) / 10}h</b><small>de quadra disponíveis</small></div>
+    </div>
+    ${minNec > cap_ && !pend.length ? `<div class="alert warn">As horas de quadra disponíveis não bastam para todos os jogos. Adicione dias, quadras ou diminua a duração.</div>` : ''}
+    <div class="row" style="align-items:center">
+      <button class="btn red nogrow" id="gerar"${pend.length ? ' disabled' : ''}>${ev.jogos.length ? 'Gerar de novo' : 'Gerar tabela'}</button>
+      ${fixos ? `<label class="chk nogrow"><input type="checkbox" id="manter" checked> Manter os ${fixos} jogo(s) com placar ou ajustados à mão</label>` : ''}
+      <span class="sp"></span>
+      <button class="btn nogrow" id="addJ"${!ev.categorias.length ? ' disabled' : ''}>+ Jogo manual</button>
+    </div>
+    ${g ? (g.sobra.length ? `<div class="alert warn"><b>${g.sobra.length} jogo(s) não couberam</b> nos dias e horários. Eles estão sem data no fim da lista, para você encaixar à mão, ou adicione mais dias/quadras e gere de novo.</div>` : `<div class="alert ok">Tabela gerada: ${g.novos} jogos encaixados${g.fixos ? `, ${g.fixos} mantidos` : ''}. Confira abaixo e ligue <b>Publicada</b> no topo quando estiver pronta.</div>`) : ''}
+    ${nConf ? `<div class="alert err"><b>${nConf} jogo(s) com problema</b> (marcados em vermelho). Ajuste o dia, o horário ou a quadra.</div>` : ''}
+    ${ev.jogos.length ? `<div class="row" style="margin:14px 0 8px"><label class="f" style="flex:0 1 240px">Mostrar<select id="fdia"><option value="">Todos os dias</option>${diasOrd(ev).map(d => `<option value="${d.data}"${S.edDia === d.data ? ' selected' : ''}>${esc(cap(fmtDia(d.data, { short: true })))}</option>`).join('')}<option value="__sem"${S.edDia === '__sem' ? ' selected' : ''}>Sem data</option><option value="__prob"${S.edDia === '__prob' ? ' selected' : ''}>Com problema</option></select></label></div>
+    <div class="jt"><table><thead><tr><th>Dia</th><th>Início</th><th>Quadra</th><th>Categoria</th><th>Time A</th><th>Placar</th><th>Time B</th><th>Fase / obs.</th><th></th></tr></thead><tbody>
+    ${ev.jogos.filter(j => !S.edDia || (S.edDia === '__sem' ? !j.dia : S.edDia === '__prob' ? conf[j.id] : j.dia === S.edDia)).map(j => linhaJogo(ev, j, conf[j.id])).join('')}
+    </tbody></table></div>` : ''}`;
+  $$('[data-goto]').forEach(a => a.onclick = e => { e.preventDefault(); S.step = +a.dataset.goto; render(); });
+  $('#gerar').onclick = () => {
+    const manter = $('#manter') ? $('#manter').checked : true;
+    const comPlacar = ev.jogos.filter(temPlacar).length;
+    if (ev.jogos.length && !confirm(manter ? 'Gerar de novo? Os jogos sem placar serão reorganizados.' : `Gerar de novo do zero? Todos os ${ev.jogos.length} jogos${comPlacar ? `, inclusive ${comPlacar} com placar,` : ''} serão substituídos.`)) return;
+    const r = gerarTabela(ev, manter);
+    ev.jogos = [...r.jogos, ...r.sobra]; S.gerado = r; S.edDia = ''; mudou();
+  };
+  $('#addJ').onclick = () => {
+    const c = ev.categorias[0], ds = diasOrd(ev), d = ds[ds.length - 1];
+    ev.jogos.push({ id: uid(), catId: c.id, a: '', b: '', dia: d?.data || '', inicio: d?.inicio || '', quadraId: d ? quadrasDoDia(ev, d)[0] || '' : '', placarA: '', placarB: '', fase: '', manual: true });
+    S.edDia = ''; mudou(); setTimeout(() => { const rs = $$('.jt tbody tr'); rs[rs.length - 1]?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 50);
+  };
+  const fd = $('#fdia'); if (fd) fd.onchange = () => { S.edDia = fd.value; render(); };
+  $$('.jt [data-j]').forEach(el => {
+    const tipo = el.tagName === 'SELECT' || el.type === 'time' ? 'change' : 'input';
+    el.addEventListener(tipo, () => {
+      const j = ev.jogos.find(x => x.id === el.dataset.j), k = el.dataset.k;
+      j[k] = k === 'placarA' || k === 'placarB' ? el.value.replace(/\D/g, '').slice(0, 3) : el.value;
+      if (['a', 'b', 'dia', 'quadraId', 'catId', 'inicio'].includes(k)) j.manual = true;
+      if (k === 'placarA' || k === 'placarB') { el.value = j[k]; mudou(false); clearTimeout(S.rT); S.rT = setTimeout(() => { if (document.activeElement?.dataset?.k?.startsWith('placar')) return; render(); }, 1500); return; }
+      if (['a', 'b', 'fase', 'obs'].includes(k)) { mudou(false); return; }
+      mudou();
+    });
+    if (el.dataset.k?.startsWith('placar')) el.addEventListener('blur', () => setTimeout(() => { if (!document.activeElement?.dataset?.k?.startsWith('placar')) render(); }, 0));
+  });
+  $$('[data-rj]').forEach(b => b.onclick = () => { ev.jogos = ev.jogos.filter(j => j.id !== b.dataset.rj); mudou(); });
+}
+function linhaJogo(ev, j, probs) {
+  const ds = diasOrd(ev);
+  const c = catDe(ev, j.catId), ts = c ? timesDe(c) : [];
+  const ph = l => { const n = j[l] ? '' : nomeLado(ev, j, l); return esc(n || rotuloLado(ev, j, l)); };
+  const empate = (j.refA || j.refB || j.mm) && temPlacar(j) && +j.placarA === +j.placarB;
+  return `<tr class="${probs ? 'bad' : ''}">
+    <td><select data-j="${j.id}" data-k="dia"><option value="">—</option>${ds.map(d => `<option value="${d.data}"${d.data === j.dia ? ' selected' : ''}>${esc(fmtSem(d.data))} ${fmtDM(d.data)}</option>`).join('')}${j.dia && !ds.some(d => d.data === j.dia) ? `<option value="${esc(j.dia)}" selected>${esc(fmtDM(j.dia))}</option>` : ''}</select></td>
+    <td><input type="time" data-j="${j.id}" data-k="inicio" value="${esc(j.inicio)}"></td>
+    <td><select data-j="${j.id}" data-k="quadraId"><option value="">—</option>${ev.quadras.map(q => `<option value="${q.id}"${q.id === j.quadraId ? ' selected' : ''}>${esc(q.nome)}</option>`).join('')}</select></td>
+    <td><select data-j="${j.id}" data-k="catId" style="max-width:190px">${ev.categorias.map(x => `<option value="${x.id}"${x.id === j.catId ? ' selected' : ''}>${esc(catNome(ev, x))}</option>`).join('')}</select>${j.grupo != null ? `<div class="small faint">Grupo ${LETRAS[j.grupo]}</div>` : ''}</td>
+    <td><input class="tm" type="text" list="tl-${j.id}" data-j="${j.id}" data-k="a" value="${esc(j.a)}" placeholder="${ph('a')}"></td>
+    <td style="white-space:nowrap"><input class="sc" inputmode="numeric" data-j="${j.id}" data-k="placarA" value="${esc(j.placarA)}" aria-label="Placar A"> × <input class="sc" inputmode="numeric" data-j="${j.id}" data-k="placarB" value="${esc(j.placarB)}" aria-label="Placar B">
+      ${empate ? `<div><select data-j="${j.id}" data-k="venc" style="margin-top:4px;font-size:12px"><option value="">Quem passou?</option><option value="a"${j.venc === 'a' ? ' selected' : ''}>${esc(ladoTxt(ev, j, 'a'))}</option><option value="b"${j.venc === 'b' ? ' selected' : ''}>${esc(ladoTxt(ev, j, 'b'))}</option></select></div>` : ''}</td>
+    <td><input class="tm" type="text" list="tl-${j.id}" data-j="${j.id}" data-k="b" value="${esc(j.b)}" placeholder="${ph('b')}"><datalist id="tl-${j.id}">${ts.map(t => `<option value="${esc(t)}">`).join('')}</datalist></td>
+    <td><input type="text" style="width:130px" data-j="${j.id}" data-k="fase" value="${esc(j.fase || '')}" placeholder="${j.rodada ? 'Rodada ' + j.rodada : 'Ex.: Final'}">${probs ? `<div class="prob">${probs.map(esc).join('<br>')}</div>` : ''}</td>
+    <td><button class="btn sm ghost danger" data-rj="${j.id}" title="Excluir jogo">✕</button></td></tr>`;
+}
+
+/* ============================ Login ============================ */
+function modal(html) { const r = $('#modalRoot'); r.innerHTML = `<div class="modal"><div class="box">${html}</div></div>`; const m = $('.modal', r); m.onclick = e => { if (e.target === m) fechar(); }; return m; }
+function fechar() { $('#modalRoot').innerHTML = ''; }
+addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
+function pedirLogin(modo = 'entrar') {
+  const criar = modo === 'criar';
+  const m = modal(`<h2>${criar ? 'Criar a conta de edição' : 'Área do professor'}</h2>
+    <p class="muted small" style="margin:0">${criar ? 'Use isto só uma vez, para criar o login que vai editar as tabelas. Depois, todos os professores entram com esse mesmo e-mail e senha.' : 'Entre com o login de edição das tabelas. Para só ver os jogos, não precisa entrar.'}</p>
+    <form id="lf"><label class="f">E-mail<input type="email" id="le" autocomplete="username" required></label>
+      <label class="f">Senha<input type="password" id="lp" autocomplete="${criar ? 'new-password' : 'current-password'}" minlength="6" required></label>
+      <button class="btn red">${criar ? 'Criar conta' : 'Entrar'}</button>
+      <div class="err" id="lerr"></div></form>
+    ${criar ? '' : `<div class="links"><a id="lgoo">Entrar com Google</a><a id="lres">Esqueci a senha</a></div>`}
+    <div class="links" style="margin-top:12px"><a id="lalt">${criar ? 'Já tenho a conta: entrar' : 'Primeiro acesso: criar a conta de edição'}</a><a id="lcan" style="color:var(--muted)">Cancelar</a></div>`);
+  $('#le', m).focus();
+  const err = t => $('#lerr', m).textContent = t;
+  $('#lf', m).onsubmit = async e => {
+    e.preventDefault(); err(''); const b = $('#lf button', m); b.disabled = true; b.textContent = 'Aguarde…';
+    try { S.querEditar = true; criar ? await store.signup($('#le', m).value.trim(), $('#lp', m).value) : await store.login($('#le', m).value.trim(), $('#lp', m).value); }
+    catch (x) { S.querEditar = false; err(msgErr(x)); b.disabled = false; b.textContent = criar ? 'Criar conta' : 'Entrar'; }
+  };
+  const g = $('#lgoo', m); if (g) g.onclick = async () => { err(''); try { S.querEditar = true; await store.loginGoogle(); } catch (x) { S.querEditar = false; err(msgErr(x)); } };
+  const r = $('#lres', m); if (r) r.onclick = async () => { const em = $('#le', m).value.trim(); if (!em) return err('Digite o e-mail acima e clique de novo.'); try { await store.reset(em); err(''); $('#lerr', m).innerHTML = '<span class="okm">Enviamos um link para trocar a senha.</span>'; } catch (x) { err(msgErr(x)); } };
+  $('#lalt', m).onclick = () => pedirLogin(criar ? 'entrar' : 'criar');
+  $('#lcan', m).onclick = fechar;
+}
+
+$('#btnArea').onclick = async () => {
+  if (S.editor) {
+    if (S.view === 'editor') { await salvarJa(); return abrirEvento(S.ev.id); }
+    if (S.view === 'evento' && S.ev) return abrirEditor(S.ev.id);
+    // na lista: sair
+    if (confirm('Sair da conta de edição?')) { await salvarJa(); await store.logout(); }
+    return;
+  }
+  if (S.user) { await store.logout(); return; }
+  pedirLogin();
+};
+$('#homeLink').onclick = e => { e.preventDefault(); if (S.view === 'editor') salvarJa(); abrirHome(); };
+
+/* ============================ Início ============================ */
+if (store) {
+  let primeira = true;
+  store.onAuth(async u => {
+    S.user = u; S.editor = false; S.acessoInfo = null;
+    if (u) {
+      try { S.acessoInfo = await store.acesso(); S.editor = !!S.acessoInfo.editor; } catch (e) { console.error(e); }
+      if (S.querEditar) {
+        fechar();
+        if (S.editor) toast(S.acessoInfo.novo ? 'Pronto! Esta é agora a conta de edição das tabelas.' : 'Você entrou. Pode editar as tabelas.');
+        else modal(`<h2>Sem permissão de edição</h2><p class="muted">A conta <b>${esc(u.email)}</b> não é o login de edição das tabelas${S.acessoInfo?.dono ? '' : ' (ou as regras do banco ainda não foram publicadas)'}. Entre com o login de edição.</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="mok">Fechar</button><button class="btn red" id="mout">Sair e entrar com outra conta</button></div>`),
+          $('#mok').onclick = fechar, $('#mout').onclick = async () => { await store.logout(); pedirLogin(); };
+        S.querEditar = false;
+      }
+    }
+    if (primeira) {
+      primeira = false;
+      const h = lerHash();
+      try { S.eventos = await (S.editor ? store.listAll() : store.listPublic()); } catch (e) { S.eventos = []; S.erro = msgErr(e); }
+      if (h.e) { S.tab = h.tab; S.f = h.f; await abrirEvento(h.e, true); }
+      else if (S.eventos.length === 1 && !S.editor) await abrirEvento(S.eventos[0].id);
+      else abrirHome();
+    } else if (S.view === 'editor' && !S.editor) { abrirHome(); }
+    else if (S.view === 'home') abrirHome();
+    else render();
+  });
+} else render();
+</script>
+</body>
+</html>
